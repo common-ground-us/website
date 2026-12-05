@@ -105,14 +105,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {/* Home A/B test (home_story_first): assign A/B 50/50 on the first
-            homepage visit, keep it sticky via a 1-year cookie, and set
-            data-hpvar on <html> before paint so the chosen hero shows with no
-            flicker (CSS in globals.css). Control (A) is the default. */}
+        {/* Internal-traffic filter (board t088): visiting any page with
+            ?internal=1 sets a 1-year cg_internal cookie; ?internal=0 clears it.
+            When the cookie is present we push internal:true into the dataLayer
+            BEFORE GTM loads, so the GA4 tags' "Internal traffic" exception can
+            block them and Keith's own visits aren't counted. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var m=document.cookie.match(/(?:^|; )cg_hpvar=([AB])/);var v=m&&m[1];var p=location.pathname;var home=p==="/"||p==="/index.html";if(!v&&home){v=Math.random()<0.5?"A":"B";document.cookie="cg_hpvar="+v+";path=/;max-age=31536000;samesite=lax"}if(v){document.documentElement.setAttribute("data-hpvar",v)}}catch(e){}})();',
+              '(function(){try{var q=location.search;if(/[?&]internal=1(?:&|$)/.test(q)){document.cookie="cg_internal=1;path=/;max-age=31536000;samesite=lax"}else if(/[?&]internal=0(?:&|$)/.test(q)){document.cookie="cg_internal=;path=/;max-age=0;samesite=lax"}if(/(?:^|; )cg_internal=1/.test(document.cookie)){window.dataLayer=window.dataLayer||[];window.dataLayer.push({internal:true})}}catch(e){}})();',
           }}
         />
         {GTM_ID && (

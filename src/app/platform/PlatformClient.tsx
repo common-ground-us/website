@@ -123,9 +123,9 @@ export default function PlatformClient() {
             </p>
             <h1>The Common Ground Platform</h1>
             <p className="sub">
-              Each section is a <b>Platform</b> plank — how we frame it, then the
-              policies that carry it. For each policy: the party split, the data
-              source, its tier, and its current status.
+              Each section is a plank in the <b>Platform</b>
+              {" "}— starting with: what is the problem we&apos;re trying to
+              address?
             </p>
             <p className="src">
               Platform bar: more than two-thirds support in <em>both</em> parties.

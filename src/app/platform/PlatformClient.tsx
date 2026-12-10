@@ -117,7 +117,7 @@ export default function PlatformClient() {
             <p className="src">
               Platform bar: more than two-thirds support in <em>both</em> parties.
               Sources: Program for Public Consultation / Voice of the People (U.
-              Maryland); legislative status from Congress. Compiled August 13, 2026.
+              Maryland); legislative status from Congress. Compiled December 9, 2026.
             </p>
             {DISCUSS_ENABLED && (
               <p className="discuss-hook">
@@ -215,40 +215,34 @@ export default function PlatformClient() {
           <div className="rmback" onClick={() => setReadmeOpen(false)}></div>
           <div className="rmsticky" role="dialog" aria-label="Read me first">
             <h2>📌 Read me first</h2>
+            <div className="rmbody">
             <p>
               Welcome to the <b>Common Ground Platform</b> — the policies where a
-              supermajority of <b>both</b> parties actually agree. A few things to
-              orient you:
+              supermajority of <b>both</b> parties actually agree.
             </p>
             <ul>
               <li>
-                <b>Nine planks.</b> The platform is organized into nine planks, each
-                with the specific policies that carry it.
+                <b>Nine planks</b>, each carrying its own policies.
               </li>
               <li>
-                <b>Each plank names its problem — and measures it.</b> Every plank
-                opens with the concrete problem its policies are meant to address,
-                quantified wherever possible (open “▸ the problem, measured” for the
-                chart).
+                <b>Each plank names its problem — and measures it.</b> Open “▸ the
+                problem, measured” for the chart.
               </li>
               <li>
-                <b>Three ways to view it.</b> It opens in <b>Presentation</b>.
-                There&apos;s also a shorter <b>Snapshot</b> one-pager and a more
-                detailed <b>Analysis</b> view — switch anytime with the control at the
-                top.
+                <b>Three ways to view it:</b> it opens in <b>Presentation</b>;
+                there&apos;s also a <b>Snapshot</b> one-pager and a fuller{" "}
+                <b>Analysis</b> view — switch at the top.
               </li>
               <li>
-                <b>Best on a big screen.</b> This is designed for a laptop or desktop;
-                on a phone it will feel cramped.
+                <b>Best on a big screen</b> — a phone will feel cramped.
               </li>
               <li>
-                <b>Policy Status is still being built.</b> The finished work here is
-                the <b>Platform</b> — the policies and how we frame them. The{" "}
-                <b>Policy Status</b> column (where each policy stands) is early and
-                partly illustrative; that build-out continues, with publishing
-                expected this year.
+                <b>Policy Status is still being built.</b> The policies and how we
+                frame them are finished; the <b>Policy Status</b> column is early and
+                partly illustrative.
               </li>
             </ul>
+            </div>
             <div className="rmfoot">
               <label className="rmchk">
                 <input

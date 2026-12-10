@@ -102,12 +102,18 @@ export function plankHTML(pk: Plank): string {
   if (pk.after) a += `<p class="after">${pk.after}</p>`;
   a += `</div>`;
 
-  const clink = (ch: { href: string; label: string }) =>
-    `<a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="chartlink" data-chart="${ch.href}">▸ ${ch.label}</a>`;
+  const clink = (ch: { href: string; label: string; context?: string }) =>
+    `<a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="chartlink" data-chart="${ch.href}">▸ ${ch.label}</a>${
+      ch.context ? `<div class="chartctx">${ch.context}</div>` : ""
+    }`;
   const c =
-    pk.chart || pk.chart2
+    pk.chart || pk.chart2 || pk.chart3 || pk.chart4
       ? `<div class="chartbar">${pk.chart ? `<div>${clink(pk.chart)}</div>` : ""}${
           pk.chart2 ? `<div style="margin-top:5px">${clink(pk.chart2)}</div>` : ""
+        }${
+          pk.chart3 ? `<div style="margin-top:5px">${clink(pk.chart3)}</div>` : ""
+        }${
+          pk.chart4 ? `<div style="margin-top:5px">${clink(pk.chart4)}</div>` : ""
         }</div>`
       : "";
 
@@ -127,6 +133,10 @@ export function plankHTML(pk: Plank): string {
     }
     t += `<tr class="subhead"><td colspan="7"><div class="sh"><b>${sub.dim}</b><span>· ${sub.actor}</span></div></td></tr>`;
     (sub.rows || []).forEach((x) => {
+      if (x.empty) {
+        t += `<tr class="emptydim"><td colspan="7">— ${x.empty}</td></tr>`;
+        return;
+      }
       t += rowHTML(x);
     });
   });

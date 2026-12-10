@@ -90,6 +90,7 @@
 .cg-platform .chartbar{padding:11px 22px 2px}
 .cg-platform .chartbar a{color:var(--accent);font-weight:800;text-decoration:none;font-size:13px}
 .cg-platform .chartbar a:hover{text-decoration:underline}
+.cg-platform .chartbar .chartctx{font-size:12.5px;line-height:1.45;color:var(--ink2);font-weight:400;margin:3px 0 7px;max-width:760px}
 .cg-platform.present .chartbar{padding-top:14px}
 .cg-platform #snapshot{display:none}
 .cg-platform.snapshot #snapshot{display:block}
@@ -119,13 +120,15 @@
 .cg-platform .rmodal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cg-platform .rmodal.open{display:flex}
 .cg-platform .rmback{position:absolute;inset:0;background:rgba(20,16,12,.45);cursor:pointer}
-.cg-platform .rmsticky{position:relative;max-width:490px;width:100%;background:#fdf3c4;color:#3a3320;border:1px solid #e6d688;border-radius:6px;box-shadow:0 16px 44px rgba(0,0,0,.30);padding:24px 26px 20px;transform:rotate(-1deg);font-size:14.5px;line-height:1.55;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cg-platform .rmsticky{position:relative;max-width:490px;width:100%;background:#fdf3c4;color:#3a3320;border:1px solid #e6d688;border-radius:6px;box-shadow:0 16px 44px rgba(0,0,0,.30);padding:24px 26px 20px;transform:rotate(-1deg);font-size:14.5px;line-height:1.55;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden}
 .cg-platform[data-theme="dark"] .rmsticky{background:#4a4223;color:#f0e9cf;border-color:#6b5f2e}
 .cg-platform .rmsticky h2{font-family:Georgia,serif;font-size:20px;margin:0 0 10px}
 .cg-platform .rmsticky ul{margin:10px 0 4px;padding-left:20px}
 .cg-platform .rmsticky li{margin:7px 0}
 .cg-platform .rmsticky b{font-weight:800}
-.cg-platform .rmfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;flex-wrap:wrap}
+.cg-platform .rmbody{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-right:-10px;padding-right:10px;min-height:0}
+.cg-platform .rmfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap;flex:none;border-top:1px solid #e6d688;padding-top:13px}
+.cg-platform[data-theme="dark"] .rmfoot{border-top-color:#6b5f2e}
 .cg-platform .rmchk{display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
 .cg-platform .rmbtn{background:#3a3320;color:#fdf3c4;border:none;border-radius:20px;padding:8px 18px;font-weight:700;font-size:13.5px;cursor:pointer}
 .cg-platform[data-theme="dark"] .rmbtn{background:#f0e9cf;color:#3a3320}

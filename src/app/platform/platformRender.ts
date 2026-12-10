@@ -34,7 +34,7 @@ function rowHTML(x: Row): string {
     x.status === "win"
       ? `<span class="pill win">${x.pill || "✓ Win"}</span><div class="status" style="margin-top:4px">${x.statusText}</div>`
       : `<span class="status">${x.status}</span>${
-          x.note && x.status !== "Not yet assessed"
+          x.note && (x.status !== "Not yet assessed" || x.showNote)
             ? `<div class="rd" style="margin-top:3px;color:var(--warn)">${x.note}</div>`
             : ""
         }`;
@@ -60,7 +60,7 @@ function rowHTML(x: Row): string {
 }
 
 export function plankHTML(pk: Plank): string {
-  const allRows = pk.subs.flatMap((s) => s.rows || []);
+  const allRows = pk.subs.flatMap((s) => s.rows || []).filter((x) => !x.empty);
   const clears = allRows.filter((r) => tierOf(r) === "platform").length;
   const total = allRows.length;
 
@@ -151,7 +151,7 @@ export function planksHTML(): string {
 }
 
 export function footHTML(): string {
-  return `<b>Three tiers.</b> <b style="color:var(--good-ink)">In Platform</b> = more than two-thirds in both parties (the floor the Platform sets). <b style="color:var(--maj-ink)">Bipartisan majority</b> = over half in both but under two-thirds — Congress could add on top of the floor, not on the Platform. <b>Excluded</b> = not on the Platform — either a partisan wedge (a party under 50% or opposed) or a supermajority item deliberately set aside on principle or workability. <b>Note.</b> Where a row reads "Not yet assessed," the row and its columns already exist — only the legislative-status cell is still empty, waiting to be filled in per policy. Bills marked <b>*</b> are from the Program for Public Consultation study-era Congress; verify the current-Congress vehicle before scoring. Program for Public Consultation data: campaign finance 2018, foreign funding 2021, lobbying 2022, healthcare/immigration 2024, National Common Ground 2026. <b>Currency check:</b> where an item predates 2026, confirm against the latest <b>National Common Ground</b> figures before publishing. Corroborated by Pew (2023) and OpenSecrets dark-money polling (2026). Supreme Court ethics figure uses Program for Public Consultation’s <b>same-rules-as-other-judges</b> wording (87% R · 86% D); a broader “ethics code” frame polls lower.`;
+  return `<b>Three tiers.</b> <b style="color:var(--good-ink)">In Platform</b> = more than two-thirds in both parties (the floor the Platform sets), or enacted with bipartisan votes in both chambers. <b style="color:var(--maj-ink)">Bipartisan majority</b> = over half in both but under two-thirds — Congress could add on top of the floor, not on the Platform. <b>Excluded</b> = not on the Platform — either a partisan wedge (a party under 50% or opposed) or a supermajority item deliberately set aside on principle or workability. <b>Note.</b> Where a row reads "Not yet assessed," the row and its columns already exist — only the legislative-status cell is still empty, waiting to be filled in per policy. Bills marked <b>*</b> are from the Program for Public Consultation study-era Congress; verify the current-Congress vehicle before scoring. Program for Public Consultation data: campaign finance 2018, foreign funding 2021, lobbying 2022, healthcare/immigration 2024, national survey February 2026. <b>Currency check:</b> where an item predates 2026, confirm against the latest <b>PPC national survey (February 2026)</b> figures before publishing. Supreme Court ethics figure uses Program for Public Consultation’s <b>same-rules-as-other-judges</b> wording (87% R · 86% D); a broader “ethics code” frame polls lower.`;
 }
 
 export function snapshotHTML(): string {

@@ -107,7 +107,7 @@ export default function PlatformClient() {
       <div className="wrap">
         <div className="topbar">
           <div>
-            <p className="kicker">Common Ground · working draft</p>
+            <p className="kicker">Common Ground · Edition 1</p>
             <h1>The Common Ground Platform</h1>
             <p className="sub">
               Each section is a <b>Platform</b> plank — how we frame it, then the
@@ -117,7 +117,7 @@ export default function PlatformClient() {
             <p className="src">
               Platform bar: more than two-thirds support in <em>both</em> parties.
               Sources: Program for Public Consultation / Voice of the People (U.
-              Maryland); legislative status from Congress. Compiled December 9, 2026.
+              Maryland); legislative status from Congress. Compiled December 10, 2026.
             </p>
             {DISCUSS_ENABLED && (
               <p className="discuss-hook">

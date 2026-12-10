@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { Suspense } from "react";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
-import { InstallPrompt } from "@/components/InstallPrompt";
 import ShareButton from "@/components/ShareButton";
 import { AnalyticsRouteTracker } from "@/components/AnalyticsRouteTracker";
 import "./globals.css";
@@ -142,7 +141,6 @@ export default function RootLayout({
         </Suspense>
         {children}
         <ShareButton />
-        <InstallPrompt />
       </body>
     </html>
   );

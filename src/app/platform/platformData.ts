@@ -37,8 +37,8 @@ export const planks: Plank[] = [
   chart:{href:"CommonGround_GovAlignment_v1.html",label:"The problem, measured: whose preferences become policy?",context:"Across 1,779 policy questions, average citizens had little or no independent influence on federal policy; economic elites and organized interest groups had substantial influence (Gilens &amp; Page). Of 103 key issues from 2006 to 2022, 43 never passed because they never got a recorded vote (Ansolabehere &amp; Kuriwaki)."},
   lede:"Political scientists Martin Gilens and Benjamin Page examined <b>1,779 federal policy questions</b> from 1981 to 2002, comparing what average Americans wanted with what the affluent and organized interest groups wanted — and with what Congress actually did. Where their preferences differed, the preferences of average citizens had <b>little or no independent effect</b> on what became law, while economic elites and organized interest groups had <b>substantial influence</b>. A 2026 study of 103 key issues found that <b>43 never passed because they never got a recorded vote</b>. That's the performance problem, measured — and a big part of why trust runs so low. The question underneath is the plainest one: does government <b>work as promised</b> — for the people, or only for the well-connected?",
   dims:[
-    {nm:"Trust", ds:"Does my representative actually care, and represent me well?"},
-    {nm:"Effectiveness", ds:"Can government get things done, or is it stuck in gridlock?"},
+    {nm:"Trust", ds:"Does my representative actually care, and represent me well? Who is being served?"},
+    {nm:"Effectiveness", ds:"Can government get things done, or is it stuck in gridlock? Many of the other planks address how the US performs across several different domains."},
     {nm:"Ethics", ds:"Does it act with integrity — or enrich itself?"},
   ],
   after:"Where people across the spectrum agree is on <b>integrity</b> — a government that lives by the rules it sets for everyone else. Holding Supreme Court justices to the same ethics code as other judges (<b>85%</b>) and term limits for Congress (<b>82%</b>) both draw supermajorities in <i>both</i> parties, because nobody, left or right, thinks the powerful should get a private set of rules.",
@@ -90,7 +90,7 @@ export const planks: Plank[] = [
 },
 {
   name:HC, idx:"Plank 3", color:"hc", tag:"We pay the most and get the least — so aim at value.",
-  chart:{href:"CommonGround_Healthcare_ValueGap_v1.html",label:"The problem, measured: the health value gap",context:"We pay nearly twice what peer nations do per person and live 3.7 years less — the most expensive system, not the best value. Not all of the gap is health care: Americans die more often from drug overdoses, firearms, car crashes and the diseases of obesity, mostly before age 50."},
+  chart:{href:"CommonGround_Healthcare_ValueGap_v1.html",label:"The problem, measured: the health value gap",context:"We pay nearly twice what peer nations do per person and live 3.7 years less — the most expensive system, the worst outcome in life expectancy. Not all of the gap is health care: Americans die more often from drug overdoses, firearms, car crashes and the diseases of obesity, mostly before age 50."},
   chart2:{href:"CommonGround_MaternalInfant_v1.html",label:"A second look: mothers and infants",context:"The US has the highest maternal and infant mortality among peer democracies. The country has begun to fix it: 49 states and DC now cover a full year of postpartum Medicaid, a bipartisan change."},
   lede:"The problem here isn't only cost — it's that we pay more and get less. The U.S. spends <b>nearly twice as much</b> per person as comparable wealthy countries ($14,775 vs. $7,860) and yet lives <b>3.7 years less</b> (79.0 vs. 82.7). So ask it plainly: does the most expensive health system in the world <b>work as promised</b>? On these numbers, no. Every policy here aims at closing that gap. A second look at outcomes tells the same story: the US has the highest <b>maternal</b> (18.6 per 100,000) and <b>infant</b> (5.6 per 1,000) mortality among peer democracies. The country has begun to fix this — 49 states and DC now cover new mothers under Medicaid for a full year after birth, a change made by Republican and Democratic legislatures alike. (No neutral poll yet shows two-thirds of Republicans for a specific fix, so it isn't a Platform row.)",
   dims:[
@@ -120,7 +120,7 @@ export const planks: Plank[] = [
 {
   name:IM, idx:"Plank 4", color:"im", tag:"A system that works — secure and orderly, for everyone.",
   chart:{href:"CommonGround_ImmigrationBacklog_v2.html",label:"The problem, measured: the court backlog",context:"About 3 million cases are pending and the average has already waited roughly 940 days — a system failing on its own terms (TRAC, Sept 2026)."},
-  lede:"Immigration is the country's loudest fight and the one with the least apparent agreement. But underneath the identity battles is a question both sides answer the same way: does the system <b>work as promised</b>? Right now it doesn't — the immigration courts are sitting on <b>about 3 million</b> pending cases, the average waiting <b>roughly 940 days</b> (TRAC, September 2026). Start from whether the system works, and the common ground appears.",
+  lede:"Immigration is one of the country's loudest fights and the one with the least apparent agreement. But underneath the identity battles is a question both sides answer the same way: does the system <b>work as promised</b>? Right now it doesn't — the immigration courts are sitting on <b>about 3 million</b> pending cases, the average waiting <b>roughly 940 days</b> (TRAC, September 2026). Even if we have the policy we want, our execution is terrible. Start from whether the system works, and the common ground appears.",
   dims:[
     {nm:"Border security & control", ds:"Agents, surveillance, and stopping fentanyl — broadly backed across the board."},
     {nm:"Processing & the courts", ds:"Fix the broken process, not just the headcount — decide cases quickly and fairly."},
@@ -150,7 +150,7 @@ export const planks: Plank[] = [
 },
 {
   name:FR, idx:"Plank 5", color:"fr", tag:"An honest system — the rules are what they claim to be, and apply to everyone.",
-  chart:{href:"CommonGround_TopShareToggle_v1.html",label:"The problem, measured: income concentration",context:"The top 1% receive about 20.7% of national income here, against the 12–13% share in Germany, Britain, Canada and France — and the US leads at every level, from the top tenth to the top thousandth."},
+  chart:{href:"CommonGround_TopShareToggle_v1.html",label:"The problem, measured: income concentration",context:"The top 1% receive about 20.7% of national income here, against the 12–13% share in Germany, Britain, Canada and France."},
   chart2:{href:"CommonGround_ProductivityPay_v2.html",label:"A second look: the productivity–pay gap",context:"Worker productivity (output per hour) is up about 140% since 1979; a typical full-time worker's real pay is up about 13%."},
   chart3:{href:"CommonGround_TaxStatutory_v1.html",label:"A third look: taxes on work vs. wealth",context:"Work is taxed harder than wealth: a top salary at 37%, long-term capital gains and dividends at up to 23.8%, and gains held until death at 0%."},
   chart4:{href:"CommonGround_TaxRules_v2.html",label:"A fourth look: what goes untaxed, and what goes unpaid",context:"Gains passed on at death ($72.5B a year) and carried interest ($1–10B) are rules in the code; the ~$175B a year the top 1% owe but don't pay is evasion, not a rule."},
@@ -236,7 +236,7 @@ export const planks: Plank[] = [
     {dim:"Clears the bar — set aside on principle", actor:"supermajority support, but it cuts against a settled precedent", rows:[
       {pol:"Raise the minimum purchase age to 21",act:"—",s:79,r:69,d:90,bar:"no",tier:"excluded",src:{l:"Pew 2023",h:"https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"},status:"Set aside on principle",bill:"—",note:"Clears the Platform bar (<b>79%</b> — 69% R, 90% D), but set aside on principle: 18 is the age of adult responsibility everywhere else — voting, contracts, military service — so a categorical 21 cutoff is an age line, not a dangerousness screen. Congress could still adopt it, and nothing on this Platform stands in the way."},
     ]},
-    {dim:"Excluded — the wedge", actor:"the product fight, not the person", rows:[
+    {dim:"Excluded — the wedge issues", actor:"the product fight, not the person", rows:[
       {pol:"Assault-weapons ban",act:"ban a category of gun",s:52,rdtext:"R 27 · D 82 (2024)",bar:"no",src:{l:"Gallup 2024",h:"https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx"},status:"Not bipartisan — R 27%, and falling since 2019",bill:"H.R. 3115 (2025)",billHref:"https://www.congress.gov/bill/119th-congress/house-bill/3115",below:true},
       {pol:"National gun registry",act:"—",rdtext:"divided",bar:"no",src:{l:"(verify)"},status:"Wedge",bill:"—",below:true},
     ]},
@@ -302,7 +302,7 @@ export const planks: Plank[] = [
       {pol:"Tax credits for carbon-free energy production",act:"—",s:77,r:71,d:86,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://www.common-ground.us/"},bill:"—"},
       {pol:"Expand nuclear power",act:"—",s:59,r:69,d:52,bar:"no",tier:"majority",status:"Not yet assessed",src:{l:"Pew 2025",h:"https://www.pewresearch.org/short-reads/2025/10/16/support-for-expanding-nuclear-power-is-up-in-both-parties-since-2020/"},bill:"—",note:"The one energy item where Republicans lead Democrats — and the only sub-⅔ item in the plank. Not asked in the PPC national survey, February 2026."},
     ]},
-    {dim:"Excluded — the wedge", actor:"everything coded as compulsion", rows:[
+    {dim:"Excluded — the wedge issues", actor:"everything coded as compulsion", rows:[
       {pol:"“Prioritize renewables over fossil fuels” (the slogan)",act:"—",s:57,rdtext:"R 28",bar:"no",status:"Same goal as every item above — but this framing loses Republicans",src:{l:"Pew 2026",h:"https://www.pewresearch.org/science/2026/04/03/americans-shifting-views-on-energy-issues/"},bill:"—",below:true},
       {pol:"Carbon tax · fossil-fuel bans · gas-car phase-out mandates",act:"—",rdtext:"R opposed",bar:"no",status:"Wedge — the “mandate” cluster",src:{l:"(verify)"},bill:"—",below:true},
     ]},

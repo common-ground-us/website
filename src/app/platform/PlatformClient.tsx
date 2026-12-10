@@ -28,6 +28,7 @@ export default function PlatformClient() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [chart, setChart] = useState<string | null>(null);
   const [readmeOpen, setReadmeOpen] = useState(false);
+  const [editionOpen, setEditionOpen] = useState(false);
 
   // Read-me sticky: show on first visit unless dismissed previously. This is
   // deliberately post-mount (localStorage is client-only), so the static HTML
@@ -73,11 +74,12 @@ export default function PlatformClient() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (chart) closeChart();
+      else if (editionOpen) setEditionOpen(false);
       else if (readmeOpen) setReadmeOpen(false);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [chart, readmeOpen, closeChart]);
+  }, [chart, readmeOpen, editionOpen, closeChart]);
 
   // Delegate chart-link clicks coming from the injected plank HTML.
   const onWrapClick = useCallback(
@@ -107,7 +109,18 @@ export default function PlatformClient() {
       <div className="wrap">
         <div className="topbar">
           <div>
-            <p className="kicker">Common Ground · Edition 1</p>
+            <p className="kicker">
+              Common Ground · Edition 1 ·{" "}
+              <button
+                type="button"
+                className="edlink"
+                aria-haspopup="dialog"
+                aria-expanded={editionOpen}
+                onClick={() => setEditionOpen(true)}
+              >
+                What&apos;s an edition?
+              </button>
+            </p>
             <h1>The Common Ground Platform</h1>
             <p className="sub">
               Each section is a <b>Platform</b> plank — how we frame it, then the
@@ -208,6 +221,52 @@ export default function PlatformClient() {
         </div>
 
         <div
+          id="editionPanel"
+          className={"edmodal" + (editionOpen ? " open" : "")}
+          aria-hidden={editionOpen ? "false" : "true"}
+        >
+          <div className="edback" onClick={() => setEditionOpen(false)}></div>
+          <div
+            className="edbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="What's an edition?"
+          >
+            <button
+              className="edclose"
+              aria-label="Close"
+              onClick={() => setEditionOpen(false)}
+            >
+              ✕
+            </button>
+            <h2>What&apos;s an edition?</h2>
+            <p>
+              The Common Ground Platform is published in numbered editions, like a
+              reference work. <b>Edition 1</b> is the Platform as it stood on
+              December 10, 2026: every policy, figure and source on this page.
+            </p>
+            <p>We keep each edition as a permanent public record, for two reasons:</p>
+            <ul>
+              <li>
+                <b>Transparency.</b> Anyone can see exactly what we said and when,
+                and what changed from one edition to the next.
+              </li>
+              <li>
+                <b>Research.</b> Researchers, journalists and citizens can cite a
+                fixed version and come back to it years from now.
+              </li>
+            </ul>
+            <p>
+              Small corrections are listed in the changelog. Larger updates become
+              the next edition.
+            </p>
+            <p className="edlog">
+              Changelog — Edition 1, December 10, 2026: first edition.
+            </p>
+          </div>
+        </div>
+
+        <div
           id="readme"
           className={"rmodal" + (readmeOpen ? " open" : "")}
           aria-hidden={readmeOpen ? "false" : "true"}
@@ -225,8 +284,8 @@ export default function PlatformClient() {
                 <b>Nine planks</b>, each carrying its own policies.
               </li>
               <li>
-                <b>Each plank names its problem — and measures it.</b> Open “▸ the
-                problem, measured” for the chart.
+                <b>Each plank names the problem it seeks to address — and measures it.</b> Open “<b>▸ the
+                problem, measured</b>” to see the chart.
               </li>
               <li>
                 <b>Three ways to view it:</b> it opens in <b>Presentation</b>;

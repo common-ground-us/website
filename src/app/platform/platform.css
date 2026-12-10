@@ -175,3 +175,19 @@
 .cg-platform .standcta-lead{font-size:16px;color:var(--ink2);margin:0;max-width:560px;line-height:1.5}
 .cg-platform .standcta-btn{display:inline-flex;align-items:center;gap:8px;background:#b22234;color:#fff;font-weight:700;font-size:15px;padding:12px 28px;border-radius:24px;text-decoration:none;transition:background .15s}
 .cg-platform .standcta-btn:hover{background:#8e1b29}
+
+/* "What's an edition?" link + panel */
+.cg-platform .edlink{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;-webkit-tap-highlight-color:transparent}
+.cg-platform .edlink:hover{opacity:.78}
+.cg-platform .edmodal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cg-platform .edmodal.open{display:flex}
+.cg-platform .edback{position:absolute;inset:0;background:rgba(20,16,12,.50);cursor:pointer}
+.cg-platform .edbox{position:relative;max-width:460px;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:26px 26px 22px;font-size:14.5px;line-height:1.6;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto}
+.cg-platform .edbox h2{font-family:Georgia,serif;font-size:21px;margin:0 0 12px;color:var(--ink)}
+.cg-platform .edbox p{margin:0 0 12px}
+.cg-platform .edbox ul{margin:0 0 12px;padding-left:20px}
+.cg-platform .edbox li{margin:7px 0}
+.cg-platform .edbox b{font-weight:700}
+.cg-platform .edlog{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.cg-platform .edclose{position:absolute;top:12px;right:12px;font-size:15px;line-height:1;border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:20px;width:30px;height:30px;cursor:pointer}
+.cg-platform .edclose:hover{border-color:var(--muted)}

@@ -142,8 +142,15 @@ export function plankHTML(pk: Plank): string {
   });
   t += `</tbody></table>`;
 
-  const style = `--accent:var(--${pk.color});--tint:var(--${pk.color}-tint)`;
-  return `<section class="plank" style="${style}">${h}${c}${a}${t}</section>`;
+  // Stable anchor slug from the plank name, so the home-page hero's
+  // "See the evidence →" can deep-link straight to a plank (e.g. #plank-gun-safety).
+  const slug = pk.name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const style = `--accent:var(--${pk.color});--tint:var(--${pk.color}-tint);scroll-margin-top:16px`;
+  return `<section id="plank-${slug}" class="plank" style="${style}">${h}${c}${a}${t}</section>`;
 }
 
 export function planksHTML(): string {

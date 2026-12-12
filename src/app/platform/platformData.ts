@@ -150,7 +150,7 @@ export const planks: Plank[] = [
 },
 {
   name:FR, idx:"Plank 5", color:"fr", tag:"An honest system — the rules are what they claim to be, and apply to everyone.",
-  chart:{href:"CommonGround_TopShareToggle_v1.html",label:"The problem, measured: income concentration",context:"The top 1% receive about 20.7% of national income here, against the 12–13% share in Germany, Britain, Canada and France."},
+  chart:{href:"CommonGround_TopShareToggle_v1.html",label:"The problem, measured: income concentration",context:"The top 1% receive about 20.7% of national income here, against the 12–13% share in Germany, Britain, Canada and France. That's a design choice we are making."},
   chart2:{href:"CommonGround_ProductivityPay_v2.html",label:"A second look: the productivity–pay gap",context:"Worker productivity (output per hour) is up about 140% since 1979; a typical full-time worker's real pay is up about 13%."},
   chart3:{href:"CommonGround_TaxStatutory_v1.html",label:"A third look: taxes on work vs. wealth",context:"Work is taxed harder than wealth: a top salary at 37%, long-term capital gains and dividends at up to 23.8%, and gains held until death at 0%."},
   chart4:{href:"CommonGround_TaxRules_v2.html",label:"A fourth look: what goes untaxed, and what goes unpaid",context:"Gains passed on at death ($72.5B a year) and carried interest ($1–10B) are rules in the code; the ~$175B a year the top 1% owe but don't pay is evasion, not a rule."},

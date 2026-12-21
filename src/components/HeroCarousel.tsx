@@ -10,7 +10,6 @@ type Slide = {
   img: string;
   alt: string;
   href: string;
-  credit?: string; // AI-generated illustrations carry a visible credit (slide 1 only)
 };
 
 /**
@@ -30,7 +29,6 @@ const SLIDES: Slide[] = [
     img: "/images/slides/slide1-agreement.webp",
     alt: "Two neighbours lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026.",
     href: "/platform/",
-    credit: "Illustration generated with AI",
   },
   {
     headline: "We misjudge each other.",
@@ -86,17 +84,12 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
     [count]
   );
   // A manual move also halts auto-rotation (QA #3 / WCAG 2.2.2).
-  // Fire a per-slide nav event (slide number + visitor set) on arrow/dot use;
-  // skip no-op taps on the current dot. Auto-rotation is intentionally untracked
-  // to keep event volume tied to real intent.
   const manualGo = useCallback(
     (next: number) => {
       setStopped(true);
-      const target = ((next % count) + count) % count;
-      if (target !== index) track("home_slide_nav", { slide: target + 1, set });
       go(next);
     },
-    [go, count, index, set]
+    [go]
   );
 
   useEffect(() => {
@@ -150,22 +143,15 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
                     </p>
                   )}
                 </div>
-                <div className="min-w-0 mt-2 sm:mt-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={slide.img}
-                    alt={slide.alt}
-                    width={1800}
-                    height={1200}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="block w-full max-w-[240px] sm:max-w-none h-auto mx-auto rounded-lg"
-                  />
-                  {slide.credit && (
-                    <p className="font-sans text-[11px] leading-snug text-[#718096] mt-1.5 text-center sm:text-right">
-                      {slide.credit}
-                    </p>
-                  )}
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={slide.img}
+                  alt={slide.alt}
+                  width={1800}
+                  height={1200}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="block w-full max-w-[240px] sm:max-w-none h-auto mx-auto mt-2 sm:mt-0 rounded-lg"
+                />
               </div>
               <a
                 href={slide.href}

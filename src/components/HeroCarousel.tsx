@@ -10,6 +10,7 @@ type Slide = {
   img: string;
   alt: string;
   href: string;
+  credit?: string; // AI-generated illustrations carry a visible credit (slide 1 only)
 };
 
 /**
@@ -29,6 +30,7 @@ const SLIDES: Slide[] = [
     img: "/images/slides/slide1-agreement.webp",
     alt: "Two neighbours lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026.",
     href: "/platform/",
+    credit: "Illustration generated with AI",
   },
   {
     headline: "We misjudge each other.",
@@ -76,6 +78,8 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
   const [hoverPaused, setHoverPaused] = useState(false);
   // Explicit stop: set when a visitor taps an arrow/dot, or the pause button.
   const [stopped, setStopped] = useState(false);
+  // Index of the chart shown full-screen (tap to enlarge), or null when closed.
+  const [zoom, setZoom] = useState<number | null>(null);
   const reducedMotion = useRef(false);
 
   const count = SLIDES.length;
@@ -84,12 +88,17 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
     [count]
   );
   // A manual move also halts auto-rotation (QA #3 / WCAG 2.2.2).
+  // Fire a per-slide nav event (slide number + visitor set) on arrow/dot use;
+  // skip no-op taps on the current dot. Auto-rotation is intentionally untracked
+  // to keep event volume tied to real intent.
   const manualGo = useCallback(
     (next: number) => {
       setStopped(true);
+      const target = ((next % count) + count) % count;
+      if (target !== index) track("home_slide_nav", { slide: target + 1, set });
       go(next);
     },
-    [go]
+    [go, count, index, set]
   );
 
   useEffect(() => {
@@ -103,6 +112,16 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
     const t = setTimeout(() => go(index + 1), INTERVAL_MS);
     return () => clearTimeout(t);
   }, [index, stopped, hoverPaused, count, go]);
+
+  // Close the enlarged-chart overlay on Escape.
+  useEffect(() => {
+    if (zoom === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [zoom]);
 
   const rotating = !stopped && !hoverPaused && !reducedMotion.current;
 
@@ -143,15 +162,32 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
                     </p>
                   )}
                 </div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={slide.img}
-                  alt={slide.alt}
-                  width={1800}
-                  height={1200}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  className="block w-full max-w-[240px] sm:max-w-none h-auto mx-auto mt-2 sm:mt-0 rounded-lg"
-                />
+                <div className="min-w-0 mt-2 sm:mt-0">
+                  <button
+                    type="button"
+                    onClick={() => setZoom(i)}
+                    aria-label={`Enlarge chart: ${slide.headline}`}
+                    className="block w-full cursor-zoom-in rounded-lg focus-visible:outline-[#b22234]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={slide.img}
+                      alt={slide.alt}
+                      width={1800}
+                      height={1200}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      className="block w-full h-auto mx-auto rounded-lg"
+                    />
+                    <span className="sm:hidden mt-1 flex items-center justify-center gap-1 text-[11px] font-semibold text-[#5a6472]">
+                      <span aria-hidden="true">⤢</span> Tap chart to enlarge
+                    </span>
+                  </button>
+                  {slide.credit && (
+                    <p className="font-sans text-[11px] leading-snug text-[#718096] mt-1.5 text-center sm:text-right">
+                      {slide.credit}
+                    </p>
+                  )}
+                </div>
               </div>
               <a
                 href={slide.href}
@@ -229,6 +265,47 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
           )}
         </button>
       </div>
+
+      {zoom !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${SLIDES[zoom].headline} — chart`}
+          onClick={() => setZoom(null)}
+          className="fixed inset-0 z-[60] bg-[#0b1220]/95 flex flex-col"
+          style={{ paddingTop: "env(safe-area-inset-top,0px)" }}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 py-3 text-white shrink-0">
+            <span className="text-[13px] font-semibold text-white/80 line-clamp-2">
+              {SLIDES[zoom].headline}
+            </span>
+            <button
+              type="button"
+              onClick={() => setZoom(null)}
+              aria-label="Close enlarged chart"
+              className="shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white focus-visible:outline-white"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+            </button>
+          </div>
+          <div
+            className="flex-1 overflow-auto px-3 pb-3 flex items-start sm:items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SLIDES[zoom].img}
+              alt={SLIDES[zoom].alt}
+              className="block max-w-none w-[158vw] sm:w-auto sm:max-w-[94vw] sm:max-h-[84vh] h-auto rounded-lg bg-white"
+            />
+          </div>
+          <p className="shrink-0 text-center text-[11px] text-white/55 pb-3 px-4">
+            Pinch to zoom, or scroll to read · tap outside to close
+          </p>
+        </div>
+      )}
     </div>
   );
 }

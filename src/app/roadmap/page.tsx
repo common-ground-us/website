@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Our Product Roadmap",
   description:
-    "What's launching when. Common Ground's 2026 product roadmap — Look-Up Tool through Gap Analysis.",
+    "What's launching when. Common Ground's product roadmap — Look-Up Tool through the Legislator Scorecard.",
   alternates: { canonical: "/roadmap/" },
 };
 
@@ -22,22 +22,17 @@ const milestones = [
   },
   {
     title: "The Declaration List",
-    status: "Launching this year",
+    status: "Q1 2027",
     body: "A public statement that government should respond to the Will of the People — and a growing, visible count of the citizens who stand behind it. The Declaration connects like-minded citizens across party lines so we can act in concert.",
   },
   {
     title: "Congress's Report Card",
-    status: "Coming this year",
+    status: "Q2 2027",
     body: "A plain-language grade for how Congress as a whole is progressing on the Common Ground Planks — where it's delivering, and where it isn't. Facts for voters, grounded in shared data rather than partisan talking points.",
   },
   {
-    title: "The Gap Analysis Report",
-    status: "Coming Year-End 2026",
-    body: "A rigorous, documented accounting of the distance between what Americans want and what Congress has delivered — by issue, by policy area, over time. The record, made visible.",
-  },
-  {
     title: "The Scorecard for Legislators",
-    status: "Coming 2027",
+    status: "Q3 2027",
     body: "Individual grades for each Senator and Representative — how each one's record aligns with the Common Ground Platform, so voters can see exactly where their own representatives stand.",
   },
 ];
@@ -70,7 +65,7 @@ export default function RoadmapPage() {
                 <h2 className="text-xl sm:text-2xl font-display font-bold text-[#1a2a4a]">
                   {m.title}
                 </h2>
-                <p className="text-sm font-semibold text-[#1a56c4] mt-1 mb-3">
+                <p className="text-sm font-semibold text-[#0f766e] mt-1 mb-3">
                   {m.status}
                 </p>
                 <p className="text-[#4a5568] leading-relaxed">{m.body}</p>

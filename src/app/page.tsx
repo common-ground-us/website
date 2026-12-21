@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import HeroCarousel from "@/components/HeroCarousel";
 import PolicyCard from "@/components/PolicyCard";
 import type { Policy } from "@/lib/types";
+import { track } from "@/lib/track";
 
 /** Horizontally-scrollable tab strip with prev/next arrow buttons */
 function CategoryTabs({
@@ -79,7 +80,7 @@ function CategoryTabs({
           onClick={() => setCategoryFilter("")}
           className={`shrink-0 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b22234] ${
             categoryFilter === ""
-              ? "border-[#b22234] text-[#b22234]"
+              ? "border-[#1a2a4a] text-[#1a2a4a]"
               : "border-transparent text-[#718096] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
           }`}
         >
@@ -96,14 +97,14 @@ function CategoryTabs({
               onClick={() => setCategoryFilter(isActive ? "" : cat)}
               className={`shrink-0 flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b22234] ${
                 isActive
-                  ? "border-[#b22234] text-[#b22234]"
+                  ? "border-[#1a2a4a] text-[#1a2a4a]"
                   : "border-transparent text-[#718096] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
               }`}
             >
               {cat}
               <span
                 className={`text-xs rounded-full px-1.5 py-0.5 tabular-nums leading-none ${
-                  isActive ? "bg-[#b22234] text-white" : "bg-[#f5f6f8] text-[#718096]"
+                  isActive ? "bg-[#1a2a4a] text-white" : "bg-[#f5f6f8] text-[#718096]"
                 }`}
               >
                 {count}
@@ -230,6 +231,11 @@ function HomeSearch() {
     if (loading) return;
     const timer = setTimeout(() => {
       runSearch(query, categoryFilter, allPolicies);
+      // Normalise the search term before it becomes a GA4 custom dimension:
+      // lowercase + trim + cap length, so free-text queries don't blow past
+      // GA's cardinality limits (per Analytics, Dec 2026).
+      const q = query.trim().toLowerCase().slice(0, 100);
+      if (q) track("lookup_search", { q });
     }, 250);
     return () => clearTimeout(timer);
   }, [query, categoryFilter, allPolicies, loading, runSearch]);
@@ -238,16 +244,14 @@ function HomeSearch() {
 
   return (
     <>
-      {/* Search header */}
-      <section className="bg-[#1a2a4a] text-white pt-2 pb-5 sm:pt-3 sm:pb-6">
+      {/* Search header — moved below the Platform band; light panel */}
+      <section id="lookup" className="scroll-mt-4 bg-white border-t border-[#e2e8f0] pt-7 pb-5 sm:pt-9 sm:pb-6">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <p className="mb-2.5 sm:mb-3 text-[15px] sm:text-[16px]">
-              <span className="font-display font-bold text-white">
-                Look up any policy.
-              </span>{" "}
-              <span className="text-[#c7cfdc]">
-                Browse by area. Search by topic.
-              </span>
+            <h2 className="font-display font-extrabold text-[#1a2a4a] text-[22px] sm:text-[26px] leading-tight">
+              Policy Search
+            </h2>
+            <p className="mt-1 mb-3 text-[14px] sm:text-[15px] text-[#5a6472]">
+              Arrived from a search? Find a specific policy.
             </p>
             <div className="relative">
               <svg
@@ -269,7 +273,7 @@ function HomeSearch() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Try &quot;tax&quot;, &quot;medicare&quot;, &quot;energy&quot;…"
                 aria-label="Search policies"
-                className="w-full pl-10 pr-4 py-3 rounded-lg bg-white text-[#1a2a4a] placeholder-[#718096] text-base focus:outline-none focus:ring-2 focus:ring-[#b22234]"
+                className="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-[#cfd6e0] text-[#1a2a4a] placeholder-[#718096] text-base focus:outline-none focus:ring-2 focus:ring-[#b22234]"
               />
             </div>
           </div>
@@ -361,7 +365,7 @@ function HomeSearch() {
               this year.{" "}
               <Link
                 href="/roadmap/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 See the full Product Roadmap →
               </Link>
@@ -379,40 +383,130 @@ function HomeSearch() {
 }
 
 /**
- * Static hero (eyebrow, brand line, H1). Kept outside the Suspense boundary in
- * <Home> so it prerenders into the static HTML for SEO — the search UI below
- * uses useSearchParams, which would otherwise opt the whole page into
- * client-only rendering and drop the H1 from the server response.
+ * Home hero (v3): navy "statement" hero. The slide module (HeroCarousel) renders
+ * a white card on the navy with the dots below it; under it sit the two buttons —
+ * the essay (soft gold, label set by visitor set) and the gallery (outlined).
+ * The page's single H1 lives in <PlatformBand> below.
  */
 function HomeHero() {
+  // Visitor set: new → essay; returning → sign; signer → share.
+  const [visitorSet, setVisitorSet] = useState<"A" | "B" | "C">("A");
+  useEffect(() => {
+    try {
+      const signed = localStorage.getItem("cg_signed") === "1";
+      const visited = localStorage.getItem("cg_visited") === "1";
+      setVisitorSet(signed ? "C" : visited ? "B" : "A");
+      localStorage.setItem("cg_visited", "1");
+    } catch {}
+  }, []);
+
+  // New (A) and returning-unsigned (B) visitors both get the essay button, so a
+  // returner who hasn't finished the essay finds it where they left it. Only a
+  // signed visitor (C) sees the share-forward button. Slides + nav still vary by set.
+  const essay =
+    visitorSet === "C"
+      ? { href: "/get-involved/", label: "Bring someone with you →" }
+      : { href: "/recognizing-common-ground/", label: "Why Common Ground exists →" };
+
   return (
     <section className="bg-[#1a2a4a] text-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <p className="text-[10px] sm:text-[11px] uppercase tracking-[1.6px] font-semibold text-[#e8b8be]">
-          A civic utility · Nonpartisan · Open methodology
-        </p>
-        <p className="font-display text-[22px] sm:text-[30px] leading-tight tracking-[-0.5px] font-extrabold mt-1.5 text-white">
-          Common-Ground.US
-        </p>
-        <h1 className="font-display text-[15px] sm:text-[17px] leading-snug font-semibold text-[#c7cfdc] mt-0.5">
-          What Americans Want from Their Government
-        </h1>
-        {/* Home hero: carousel control (variant A). The home_story_first A/B
-            test was stopped 2026-12-05 and the page reverted to this control;
-            AnalyticsRouteTracker still pushes `variant` for a future test. */}
-        <HeroCarousel />
-        <div className="mt-4 pt-4 pb-1 border-t border-white/15">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-6 sm:pt-4 sm:pb-6">
+        <HeroCarousel set={visitorSet} />
+        <div className="mt-4 flex flex-col sm:flex-row gap-3">
           <Link
-            href="/recognizing-common-ground/"
-            className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-medium text-[#e8b8be] hover:text-white transition-colors focus-visible:outline-white"
+            href={essay.href}
+            onClick={() => track("home_cta", { cta: "essay", set: visitorSet })}
+            className="inline-flex items-center justify-center font-display font-bold text-[16px] px-6 py-3.5 rounded-lg bg-gold text-[#1f2328] hover:bg-[#d8ad49] transition-colors focus-visible:outline-white"
           >
-            <span>
-              New here? Start with the essay —{" "}
-              <span className="font-semibold underline underline-offset-2">
-                Recognizing Common Ground
-              </span>
-            </span>
-            <span aria-hidden="true">→</span>
+            {essay.label}
+          </Link>
+          <Link
+            href="/platform/gallery/"
+            onClick={() => track("home_cta", { cta: "gallery", set: visitorSet })}
+            className="inline-flex items-center justify-center font-display font-bold text-[16px] px-6 py-3.5 rounded-lg border-[1.5px] border-white text-white hover:bg-white hover:text-[#1a2a4a] transition-colors focus-visible:outline-white"
+          >
+            How is our government doing? →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The nine-plank Platform band — the home page's centerpiece. Carries the page's
+ *  single H1. Per the SlidesTiles v2 note: desktop shows name + tagline + policy;
+ *  mobile shows name + tagline only. Taglines match the Platform page verbatim;
+ *  figures are the PPC Feb-2026 national-survey splits. */
+const PLANKS: {
+  name: string;
+  tagline: string;
+  policy: string;
+  sub?: string;
+  slug: string;
+}[] = [
+  { name: "Government Performance", tagline: "Is government serving the people — or itself?", policy: "Ban stock trading by members of Congress: 76% (78 R · 75 D)", slug: "government-performance" },
+  { name: "Money in Politics", tagline: "Political power should track votes, not wallets.", policy: "Amend the Constitution to overturn Citizens United: 82% (82 R · 85 D)", slug: "money-in-politics" },
+  { name: "Healthcare", tagline: "We pay the most and get the least.", policy: "Let Medicare negotiate drug prices: 85% (77 R · 92 D)", slug: "healthcare" },
+  { name: "Immigration & Border", tagline: "A system that works — secure and orderly, for everyone.", policy: "Hire more immigration judges to clear the backlog: 76% (73 R · 83 D)", sub: "The average pending case has waited 940 days.", slug: "immigration-and-border" },
+  { name: "An Honest System", tagline: "An honest system — the rules are what they claim to be, and apply to everyone.", policy: "Close the carried-interest loophole: 73% (70 R · 78 D)", slug: "an-honest-system" },
+  { name: "Opportunity & Self-Reliance", tagline: "A hand up: invest in people so they can stand on their own.", policy: "Cap childcare costs at 7% of family income: 83% (77 R · 89 D)", slug: "opportunity-and-self-reliance" },
+  { name: "Gun Safety", tagline: "Keep guns from dangerous people — the agreement the debate hides.", policy: "Bar guns for people under a domestic-violence restraining order: 81% (75 R · 89 D)", slug: "gun-safety" },
+  { name: "Secure & Fair Elections", tagline: "Easy to vote, hard to cheat — elections everyone can trust.", policy: "Require photo ID to vote: 83% (95 R · 71 D)", slug: "secure-and-fair-elections" },
+  { name: "Environment & Energy", tagline: "Clean air, protected land, disaster resilience, energy security — goals both parties share, even where causes and cures divide us.", policy: "Tax credits for energy efficiency in homes and buildings: 84% (79 R · 91 D)", slug: "environment-and-energy" },
+];
+
+function PlatformBand() {
+  return (
+    <section className="bg-[#f5f6f8] border-t border-[#e2e8f0]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-9 sm:py-11">
+        <p className="text-[12px] uppercase tracking-[1.4px] font-bold text-[#1a2a4a]/70 mb-1.5">
+          What Americans want from their government
+        </p>
+        <h1 className="font-display font-extrabold text-[#1a2a4a] leading-tight text-[clamp(20px,3vw,26px)]">
+          The Common Ground Platform, Edition 1
+        </h1>
+        <p className="text-[#5a6472] text-[14px] mt-1 mb-5">
+          Nine planks. Tap one to see its policies.
+        </p>
+
+        <ul className="list-none m-0 p-0 flex gap-3 overflow-x-auto snap-x pb-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3.5 sm:overflow-visible">
+          {PLANKS.map((p) => (
+            <li key={p.slug} className="shrink-0 w-[82%] snap-start sm:w-auto">
+              <Link
+                href={`/platform/#plank-${p.slug}`}
+                onClick={() => track("home_plank", { plank: p.slug })}
+                className="flex h-full flex-col gap-1 bg-white border border-[#e2e8f0] border-l-4 border-l-[#e6bc5c] rounded-xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:outline-[#b22234]"
+              >
+                <span className="font-display font-extrabold text-[16px] text-[#1a2a4a] flex items-baseline justify-between gap-2">
+                  <span>{p.name}</span>
+                  <span aria-hidden="true" className="text-[#96701f]">→</span>
+                </span>
+                <span className="text-[13px] text-[#4a5568] leading-snug">{p.tagline}</span>
+                {/* Desktop only: the policy line (mobile shows name + tagline only) */}
+                <span className="hidden sm:block text-[12.5px] text-[#1a2a4a] leading-snug mt-1.5 font-medium">
+                  {p.policy}
+                  {p.sub && (
+                    <span className="block text-[11.5px] text-[#718096] font-normal italic mt-0.5">
+                      {p.sub}
+                    </span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="hidden sm:block text-[11.5px] text-[#718096] mt-3">
+          Policy support: PPC national survey, February 2026.
+        </p>
+
+        <div className="mt-6 flex justify-center">
+          <Link
+            href="/platform/"
+            onClick={() => track("home_see_platform")}
+            className="inline-flex items-center gap-2 font-display font-bold text-[15.5px] text-[#1a2a4a] border-[1.5px] border-[#1a2a4a] rounded-lg px-6 py-3 hover:bg-[#1a2a4a] hover:text-white transition-colors focus-visible:outline-[#b22234]"
+          >
+            See the whole Platform →
           </Link>
         </div>
       </div>
@@ -426,6 +520,7 @@ export default function Home() {
       <Header />
       <main id="main-content" className="flex-1">
         <HomeHero />
+        <PlatformBand />
         <Suspense
           fallback={
             <div className="bg-[#1a2a4a] text-white">

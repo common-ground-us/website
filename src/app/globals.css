@@ -14,15 +14,26 @@
   --color-text-muted:     #718096;
   --color-border:         #e2e8f0;
 
-  /* Party colors */
-  --color-republican:     #e91d1d;
-  --color-democrat:       #1a56c4;
+  /* Party colors — muted, equal weight (Visual Brand Guide v1, Dec 2026) */
+  --color-republican:     #b94a48;   /* was #e91d1d */
+  --color-democrat:       #3c5fa8;   /* was #1a56c4 */
   --color-independent:    #7c3aed;
 
-  /* Support level colors */
-  --color-support-high:   #16a34a;
-  --color-support-mid:    #ca8a04;
-  --color-support-low:    #dc2626;
+  /* Agreement (teal) — CG's own colour, belonging to neither side */
+  --color-agree-ink:      #0f766e;   /* text, icons, labels, links */
+  --color-agree-mark:     #0d9488;   /* bars, fills, data marks on white */
+  --color-agree-on-navy:  #2dd4bf;   /* the same, on a navy ground */
+  --color-agree-tint:     #f0fdfa;   /* badge and callout backgrounds */
+  --color-agree-track:    #ccfbf1;   /* bar track behind an agree-mark fill */
+
+  /* Support level — teal ramp, dark = high (no traffic light) */
+  --color-support-high:   #115e56;
+  --color-support-mid:    #0f766e;
+  --color-support-low:    #0d9488;
+
+  /* Accent gold (home v3 — soft gold with near-black text) */
+  --color-gold:           #e6bc5c;
+  --color-gold-ink:       #1f2328;
 
   /* Typography */
   --font-display: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;

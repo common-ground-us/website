@@ -7,6 +7,12 @@ import { useEffect } from "react";
    Pushes to the GTM dataLayer, which the site already loads in layout.tsx. */
 export default function ThankYouAnalytics() {
   useEffect(() => {
+    // Reaching this page means the visitor signed — set the signer flag so the
+    // home page shows the "already signed" set (nav "You're counted ✓", etc.).
+    try {
+      localStorage.setItem("cg_signed", "1");
+    } catch {}
+
     const dl = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
     dl?.push({ event: "pledge_complete" });
 

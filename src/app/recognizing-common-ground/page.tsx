@@ -85,7 +85,7 @@ export default function RecognizingCommonGroundPage() {
             think I&rsquo;m alone in asking if we can do something about it.
           </p>
 
-          <h2>The mission: Making Government Accountable to the Will of the People</h2>
+          <h2>The goal: A Government Aligned with the Will of the People</h2>
           <p>
             The commercial news media and political consultants tell us that our
             government is paralyzed because the American populace is hopelessly
@@ -275,7 +275,8 @@ export default function RecognizingCommonGroundPage() {
             <p>
               I support the Common Ground principle: that when supermajorities
               across party lines agree on policies that respect individual
-              constitutional rights, Government should act on those policies.
+              constitutional rights, Government should act on those policies,
+              or explain why not.
             </p>
             <p>
               The Common Ground Platform — 9 planks meeting those criteria

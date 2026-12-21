@@ -103,7 +103,7 @@ export function plankHTML(pk: Plank): string {
   a += `</div>`;
 
   const clink = (ch: { href: string; label: string; context?: string }) =>
-    `<a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="chartlink" data-chart="${ch.href}">▸ ${ch.label}</a>${
+    `<a href="#" class="chartlink" data-chart="${ch.href}">▸ ${ch.label}</a>${
       ch.context ? `<div class="chartctx">${ch.context}</div>` : ""
     }`;
   const c =

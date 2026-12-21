@@ -36,6 +36,7 @@ type OpenState = null | "discuss" | "share";
 export default function ShareButton() {
   const pathname = usePathname();
   const onThankYou = !!pathname && pathname.startsWith("/thank-you");
+  const onHome = pathname === "/";
 
   const [open, setOpen] = useState<OpenState>(null);
   const [copied, setCopied] = useState(false);
@@ -167,7 +168,7 @@ export default function ShareButton() {
       )}
 
       {/* Share (suppressed on /thank-you) */}
-      {!onThankYou && (
+      {!onThankYou && !onHome && (
         <button
           onClick={() => setOpen((p) => (p === "share" ? null : "share"))}
           aria-label="Share this page"

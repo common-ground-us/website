@@ -79,7 +79,7 @@ export default function GovernancePage() {
               structure. The Board and Advisory Panel are still being formed; see{" "}
               <a
                 href="#where-we-are"
-                className="text-[#1a56c4] underline hover:no-underline not-italic"
+                className="text-[#0f766e] underline hover:no-underline not-italic"
               >
                 Where we are
               </a>{" "}
@@ -181,7 +181,7 @@ export default function GovernancePage() {
               <li>
                 <Link
                   href="/governance/platform-rationale/"
-                  className="text-[#1a56c4] underline hover:no-underline"
+                  className="text-[#0f766e] underline hover:no-underline"
                 >
                   Rationale for each plank&apos;s inclusion or exclusion from the
                   Core Platform
@@ -243,7 +243,7 @@ export default function GovernancePage() {
             <p>
               <Link
                 href="/governance/full/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 → Full Governance Principles
               </Link>{" "}

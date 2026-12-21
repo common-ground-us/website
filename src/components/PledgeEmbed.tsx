@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { track } from "@/lib/track";
 
 /**
  * Inline Tally embed for the Common Ground Pledge form (ZjArge).
@@ -74,6 +75,7 @@ export default function PledgeEmbed() {
     // leniently so a change in Tally's payload shape can't silently strand the
     // signer (which is what broke the post-submit redirect in Nov 2026).
     let redirected = false;
+    let formOpened = false;
     const goThankYou = () => {
       if (redirected) return;
       redirected = true;
@@ -107,6 +109,18 @@ export default function PledgeEmbed() {
         // Not JSON — fall through to the raw-string check below.
       }
       const raw = typeof e.data === "string" ? e.data : "";
+
+      // Form-loaded → fire pledge_form_open once (the funnel-top signal). The
+      // inline embed has no discrete "open the form" click, so Tally reporting
+      // the form has loaded is the equivalent of the old link-out open event.
+      if (
+        !formOpened &&
+        (type === "Tally.FormLoaded" || raw.includes("Tally.FormLoaded"))
+      ) {
+        formOpened = true;
+        track("pledge_form_open");
+      }
+
       const isSubmit =
         type === "Tally.FormSubmitted" || raw.includes("Tally.FormSubmitted");
       if (!isSubmit) return;

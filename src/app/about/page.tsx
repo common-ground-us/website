@@ -91,7 +91,7 @@ export default function AboutPage() {
               citizens have near-zero independent influence on outcomes when
               economic elites oppose them.
               <sup>
-                <a href="#fn1" className="text-[#1a56c4] no-underline hover:underline">
+                <a href="#fn1" className="text-[#0f766e] no-underline hover:underline">
                   1
                 </a>
               </sup>
@@ -101,7 +101,7 @@ export default function AboutPage() {
               officials don&apos;t care what they think — up from 55% in the early
               2000s.
               <sup>
-                <a href="#fn2" className="text-[#1a56c4] no-underline hover:underline">
+                <a href="#fn2" className="text-[#0f766e] no-underline hover:underline">
                   2
                 </a>
               </sup>{" "}
@@ -109,7 +109,7 @@ export default function AboutPage() {
               institutions deliver fair laws, equal treatment, or meaningful
               representation.
               <sup>
-                <a href="#fn3" className="text-[#1a56c4] no-underline hover:underline">
+                <a href="#fn3" className="text-[#0f766e] no-underline hover:underline">
                   3
                 </a>
               </sup>
@@ -175,7 +175,7 @@ export default function AboutPage() {
             <p>
               <Link
                 href="/roadmap/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 See the full Product Roadmap →
               </Link>
@@ -254,7 +254,7 @@ export default function AboutPage() {
             <p>
               <Link
                 href="/governance/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Read the full governance principles →
               </Link>
@@ -271,7 +271,7 @@ export default function AboutPage() {
             <p>
               <Link
                 href="/about/founder/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Read the founder&apos;s message →
               </Link>
@@ -293,7 +293,7 @@ export default function AboutPage() {
               Share this. Stand to be counted.{" "}
               <Link
                 href="/get-involved/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 → Stand Up and Be Counted
               </Link>
@@ -313,7 +313,7 @@ export default function AboutPage() {
                 href="https://doi.org/10.1017/S1537592714001595"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Link
               </a>
@@ -329,7 +329,7 @@ export default function AboutPage() {
                 href="https://www.pewresearch.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Link
               </a>
@@ -340,7 +340,7 @@ export default function AboutPage() {
                 href="https://now.tufts.edu/2025/04/11/most-young-people-support-democracy-many-are-skeptical-it-works-them"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Link
               </a>

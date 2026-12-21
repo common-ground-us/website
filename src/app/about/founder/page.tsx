@@ -135,7 +135,7 @@ export default function FounderPage() {
           <div className="mt-8">
             <Link
               href="/about/"
-              className="text-[#1a56c4] underline hover:no-underline"
+              className="text-[#0f766e] underline hover:no-underline"
             >
               ← Back to About
             </Link>

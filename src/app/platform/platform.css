@@ -52,10 +52,12 @@
 .cg-platform .toggle:hover{border-color:var(--muted)}
 .cg-platform .toggle.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cg-platform .segmented{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
-.cg-platform .seg-btn{font-size:12.5px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink2);padding:6px 14px;cursor:pointer;white-space:nowrap}
+.cg-platform .seg-btn{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;white-space:nowrap}
 .cg-platform .seg-btn:last-child{border-right:0}
 .cg-platform .seg-btn:hover:not(.active){color:var(--ink)}
 .cg-platform .seg-btn.active{background:var(--ink);color:var(--bg)}
+.cg-platform .seg-name{font-size:12.5px;font-weight:600}
+.cg-platform .seg-desc{font-size:10px;opacity:.72;font-weight:400;letter-spacing:.1px}
 .cg-platform .key{display:flex;gap:15px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin:18px 0 6px;align-items:center}
 .cg-platform .pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .cg-platform .pill.yes{background:var(--good-tint);color:var(--good-ink)}

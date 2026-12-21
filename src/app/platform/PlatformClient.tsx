@@ -25,24 +25,14 @@ function track(event: string, params: Record<string, unknown>) {
 
 export default function PlatformClient() {
   const [mode, setModeState] = useState<Mode>("pres");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  // Dark mode removed (Dec 2026) — the page is light only.
   const [chart, setChart] = useState<string | null>(null);
   const [readmeOpen, setReadmeOpen] = useState(false);
   const [editionOpen, setEditionOpen] = useState(false);
 
-  // Read-me sticky: show on first visit unless dismissed previously. This is
-  // deliberately post-mount (localStorage is client-only), so the static HTML
-  // ships with the overlay closed and it opens after hydration.
-  useEffect(() => {
-    let skip = false;
-    try {
-      skip = localStorage.getItem("cg_readme_hidden") === "1";
-    } catch {}
-    if (!skip) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setReadmeOpen(true);
-    }
-  }, []);
+  // Read-me sticky: disabled (Dec 2026) — a visitor arriving from a plank link
+  // should land on that plank, not a gate, so the overlay no longer auto-opens.
+  // The markup stays in place for a possible future manual trigger.
 
   const setMode = useCallback((m: Mode) => {
     setModeState(m);
@@ -95,9 +85,7 @@ export default function PlatformClient() {
 
   const [rmDont, setRmDont] = useState(false);
 
-  const srcDoc = chart
-    ? CHARTS[chart].replace('data-theme="light"', `data-theme="${theme}"`)
-    : "";
+  const srcDoc = chart ? CHARTS[chart] : "";
 
   const wrapClass =
     "cg-platform" +
@@ -105,7 +93,7 @@ export default function PlatformClient() {
     (mode === "snap" ? " snapshot" : "");
 
   return (
-    <div className={wrapClass} data-theme={theme} onClick={onWrapClick}>
+    <div className={wrapClass} data-theme="light" onClick={onWrapClick}>
       <div className="wrap">
         <div className="topbar">
           <div>
@@ -152,7 +140,8 @@ export default function PlatformClient() {
                 aria-checked={mode === "pres"}
                 onClick={() => setMode("pres")}
               >
-                ▤ Presentation
+                <span className="seg-name">▤ Presentation</span>
+                <span className="seg-desc">the story</span>
               </button>
               <button
                 className={"seg-btn" + (mode === "ana" ? " active" : "")}
@@ -160,7 +149,8 @@ export default function PlatformClient() {
                 aria-checked={mode === "ana"}
                 onClick={() => setMode("ana")}
               >
-                ▥ Analysis
+                <span className="seg-name">▥ Analysis</span>
+                <span className="seg-desc">all the numbers</span>
               </button>
               <button
                 className={"seg-btn" + (mode === "snap" ? " active" : "")}
@@ -168,15 +158,10 @@ export default function PlatformClient() {
                 aria-checked={mode === "snap"}
                 onClick={() => setMode("snap")}
               >
-                ▦ Snapshot
+                <span className="seg-name">▦ Snapshot</span>
+                <span className="seg-desc">one page</span>
               </button>
             </div>
-            <button
-              className="toggle"
-              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            >
-              {theme === "dark" ? "◑ Light" : "◐ Dark"}
-            </button>
           </div>
         </div>
 

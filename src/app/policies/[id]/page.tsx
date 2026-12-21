@@ -127,7 +127,7 @@ export default async function PolicyPage({ params }: Props) {
                   </Link>
                 )}
                 {policy.bothAbove67 && (
-                  <span className="inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full bg-[#ecfdf5] text-[#059669] leading-none">
+                  <span className="inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full bg-[#f0fdfa] text-[#0f766e] leading-none">
                     ✓ Common Ground
                   </span>
                 )}
@@ -142,26 +142,26 @@ export default async function PolicyPage({ params }: Props) {
                 <SupportMeter
                   label="National"
                   value={policy.natSupport}
-                  color="#1a2a4a"
-                  bgColor="#eef2f7"
+                  color="#0f766e"
+                  bgColor="#f0fdfa"
                 />
                 <SupportMeter
                   label="Republican"
                   value={policy.repSupport}
-                  color="#e91d1d"
-                  bgColor="#fef2f2"
+                  color="#b94a48"
+                  bgColor="#faf2f2"
                 />
                 <SupportMeter
                   label="Democrat"
                   value={policy.demSupport}
-                  color="#1a56c4"
-                  bgColor="#eff6ff"
+                  color="#3c5fa8"
+                  bgColor="#f1f5fb"
                 />
                 <SupportMeter
                   label="Gap"
                   value={policy.gap}
-                  color="#7c3aed"
-                  bgColor="#f5f3ff"
+                  color="#4a5568"
+                  bgColor="#f5f6f8"
                 />
               </div>
 
@@ -241,8 +241,8 @@ export default async function PolicyPage({ params }: Props) {
                           <td className="py-2.5 pr-3 text-[#1a2a4a] font-medium">{s.org}</td>
                           <td className="py-2.5 pr-3 text-[#718096] whitespace-nowrap">{s.date}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums font-medium">{s.natPercent != null ? `${s.natPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#e91d1d]">{s.repPercent != null ? `${s.repPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#1a56c4]">{s.demPercent != null ? `${s.demPercent}%` : "–"}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#b94a48]">{s.repPercent != null ? `${s.repPercent}%` : "–"}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#3c5fa8]">{s.demPercent != null ? `${s.demPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#718096]">{s.gap != null ? `${s.gap}%` : "–"}</td>
                           <td className="py-2.5 text-[#718096] capitalize">{s.metric}</td>
                         </tr>
@@ -280,12 +280,12 @@ export default async function PolicyPage({ params }: Props) {
                                     className={`border-t border-[#f1f5f9] ${o.inCombined ? "font-semibold text-[#1a2a4a]" : "text-[#4a5568]"}`}
                                   >
                                     <td className="py-1 pr-3">
-                                      {o.inCombined && <span aria-hidden="true" className="text-[#059669]">✓ </span>}
+                                      {o.inCombined && <span aria-hidden="true" className="text-[#0f766e]">✓ </span>}
                                       {o.label}
                                     </td>
                                     <td className="py-1 pr-2 text-right tabular-nums">{o.natPercent != null ? `${o.natPercent}%` : "–"}</td>
-                                    <td className="py-1 pr-2 text-right tabular-nums text-[#e91d1d]">{o.repPercent != null ? `${o.repPercent}%` : "–"}</td>
-                                    <td className="py-1 text-right tabular-nums text-[#1a56c4]">{o.demPercent != null ? `${o.demPercent}%` : "–"}</td>
+                                    <td className="py-1 pr-2 text-right tabular-nums text-[#b94a48]">{o.repPercent != null ? `${o.repPercent}%` : "–"}</td>
+                                    <td className="py-1 text-right tabular-nums text-[#3c5fa8]">{o.demPercent != null ? `${o.demPercent}%` : "–"}</td>
                                   </tr>
                                 ))}
                               </tbody>
@@ -324,8 +324,8 @@ export default async function PolicyPage({ params }: Props) {
                           <td className="py-2.5 pr-3 text-[#1a2a4a] font-medium">{ep.pollOrg}</td>
                           <td className="py-2.5 pr-3 text-[#718096] whitespace-nowrap">{ep.date}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums font-medium">{ep.natPercent != null ? `${ep.natPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#e91d1d]">{ep.repPercent != null ? `${ep.repPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#1a56c4]">{ep.demPercent != null ? `${ep.demPercent}%` : "–"}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#b94a48]">{ep.repPercent != null ? `${ep.repPercent}%` : "–"}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#3c5fa8]">{ep.demPercent != null ? `${ep.demPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#718096]">{ep.gap != null ? `${ep.gap}%` : "–"}</td>
                           <td className="py-2.5 text-[#718096] capitalize">{ep.metric}</td>
                         </tr>

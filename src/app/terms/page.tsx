@@ -45,7 +45,7 @@ export default function TermsPage() {
                 href="https://github.com/common-ground-us/website"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 public GitHub repository
               </a>
@@ -79,7 +79,7 @@ export default function TermsPage() {
               Questions about these terms? Reach us through our{" "}
               <Link
                 href="/contact/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Contact
               </Link>{" "}

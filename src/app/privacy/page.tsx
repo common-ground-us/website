@@ -40,14 +40,14 @@ export default function PrivacyPage() {
               forms on our{" "}
               <Link
                 href="/get-involved/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Stand Up for Democracy
               </Link>{" "}
               and{" "}
               <Link
                 href="/contact/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Contact
               </Link>{" "}
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
                 href="https://tally.so/help/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Tally&apos;s Privacy Policy
               </a>
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
               previously submitted, email{" "}
               <a
                 href="mailto:service@common-ground.us?subject=opt-out"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 service@common-ground.us
               </a>{" "}
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
               Questions about this policy? Reach us through our{" "}
               <Link
                 href="/contact/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Contact
               </Link>{" "}

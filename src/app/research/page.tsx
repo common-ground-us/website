@@ -56,7 +56,7 @@ export default function ResearchPage() {
                     href="https://vop.org/commonground-/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#1a56c4] underline hover:no-underline"
+                    className="text-[#0f766e] underline hover:no-underline"
                   >
                     <em>Common Ground of the American People</em>
                   </a>{" "}
@@ -74,7 +74,7 @@ export default function ResearchPage() {
                     href="https://vop.org/cgoap/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#1a56c4] underline hover:no-underline"
+                    className="text-[#0f766e] underline hover:no-underline"
                   >
                     CGOAP curation
                   </a>
@@ -183,7 +183,7 @@ export default function ResearchPage() {
               rights) — see our{" "}
               <Link
                 href="/governance/"
-                className="text-[#1a56c4] underline hover:no-underline"
+                className="text-[#0f766e] underline hover:no-underline"
               >
                 Governance &amp; Transparency
               </Link>{" "}

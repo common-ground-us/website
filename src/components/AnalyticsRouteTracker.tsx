@@ -29,10 +29,6 @@ export function AnalyticsRouteTracker() {
   useEffect(() => {
     const query = searchParams.toString();
     const page_path = query ? `${pathname}?${query}` : pathname;
-    // Home A/B test variant (set by the sticky cg_hpvar cookie), attached to
-    // every page_view so story-reach — the essay page_view — can be broken down
-    // by arm (A vs B) in GA4 via a single `variant` custom dimension.
-    const variant = (document.cookie.match(/(?:^|; )cg_hpvar=([AB])/) || [])[1];
     // Internal-traffic flag (cg_internal cookie, set by ?internal=1). Carried on
     // every page_view so GTM can exclude Keith's own visits from GA4 (t088).
     const internal = /(?:^|; )cg_internal=1/.test(document.cookie);
@@ -42,7 +38,6 @@ export function AnalyticsRouteTracker() {
       page_path,
       page_location: window.location.href,
       page_title: document.title,
-      ...(variant ? { variant } : {}),
       ...(internal ? { internal: true } : {}),
     });
   }, [pathname, searchParams]);

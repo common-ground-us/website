@@ -1,19 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "./icons";
 import AppBackBar from "./AppBackBar";
+import { track } from "@/lib/track";
 
 const ESSAY_LINK = {
   href: "/recognizing-common-ground/",
   label: "Recognizing Common Ground",
 };
 
-// Desktop top row: the seven section links (essay lives on the 2nd row).
+// Desktop top row: the section links (essay lives on the 2nd row).
 const NAV_LINKS = [
   { href: "/platform/", label: "Platform" },
+  { href: "/#lookup", label: "Policy Search" },
   { href: "/about/", label: "About" },
   { href: "/roadmap/", label: "Roadmap" },
   { href: "/research/", label: "Research" },
@@ -26,6 +28,7 @@ const NAV_LINKS = [
 const MOBILE_LINKS = [
   { href: "/platform/", label: "Platform" },
   ESSAY_LINK,
+  { href: "/#lookup", label: "Policy Search" },
   { href: "/about/", label: "About" },
   { href: "/roadmap/", label: "Roadmap" },
   { href: "/research/", label: "Research" },
@@ -36,6 +39,32 @@ const MOBILE_LINKS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  // Visitor set: a returning signer sees "You're counted ✓" instead of Stand Up.
+  const [signed, setSigned] = useState(false);
+  useEffect(() => {
+    try {
+      setSigned(localStorage.getItem("cg_signed") === "1");
+    } catch {}
+  }, []);
+
+  const standUp = (
+    <Link
+      href="/get-involved/"
+      className="px-3 py-2 rounded-md text-sm font-semibold bg-[#b22234] text-white hover:bg-[#9a1d2d] transition-colors focus-visible:outline-white whitespace-nowrap"
+      onClick={() => {
+        setMenuOpen(false);
+        track("stand_up", { origin: "nav" });
+      }}
+    >
+      <span className="sm:hidden">Stand Up</span>
+      <span className="hidden sm:inline">Stand Up for Democracy</span>
+    </Link>
+  );
+  const counted = (
+    <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold bg-white/10 text-white whitespace-nowrap">
+      You&apos;re counted <span className="text-[#6fd08a]">✓</span>
+    </span>
+  );
 
   return (
     <header className="bg-[#1a2a4a] text-white shadow-md">
@@ -55,7 +84,7 @@ export default function Header() {
             className="w-14 h-auto sm:w-12"
           />
           <span
-            className="font-display font-bold text-lg leading-tight hidden sm:block"
+            className="font-display font-bold text-base leading-tight sm:text-lg"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Common Ground
@@ -79,7 +108,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          {/* Row 2 — the essay + the primary Get Involved CTA */}
+          {/* Row 2 — the essay + Stand Up (or "You're counted" for signers) */}
           <ul className="flex items-center justify-end gap-1 sm:gap-2 list-none m-0 p-0">
             <li>
               <Link
@@ -89,25 +118,12 @@ export default function Header() {
                 {ESSAY_LINK.label}
               </Link>
             </li>
-            <li>
-              <Link
-                href="/get-involved/"
-                className="ml-1 px-3 py-2 rounded-md text-sm font-semibold bg-[#b22234] text-white hover:bg-[#9a1d2d] transition-colors focus-visible:outline-white whitespace-nowrap"
-              >
-                Stand Up for Democracy
-              </Link>
-            </li>
+            <li className="ml-1">{signed ? counted : standUp}</li>
           </ul>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <Link
-            href="/get-involved/"
-            className="px-3 py-2 rounded-md text-sm font-semibold bg-[#b22234] text-white hover:bg-[#9a1d2d] transition-colors focus-visible:outline-white whitespace-nowrap"
-            onClick={() => setMenuOpen(false)}
-          >
-            Stand Up for Democracy
-          </Link>
+          {signed ? counted : standUp}
           <button
             type="button"
             aria-expanded={menuOpen}
@@ -116,11 +132,7 @@ export default function Header() {
             onClick={() => setMenuOpen((open) => !open)}
             className="p-2 rounded text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-white"
           >
-            {menuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>

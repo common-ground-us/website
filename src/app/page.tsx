@@ -360,14 +360,14 @@ function HomeSearch() {
         <section className="border-t border-[#e2e8f0] bg-[#f5f6f8]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 flex flex-col items-start gap-5">
             <p className="text-[#4a5568] leading-relaxed">
-              The look-up tool is just the start. The Common Ground Platform is
-              now published, and Congress&apos;s Report Card follows
-              this year.{" "}
+              Policy Search is one way in. Coming in 2027:
+              Congress&apos;s Report Card, measuring how Congress responds to
+              the Platform.{" "}
               <Link
                 href="/roadmap/"
                 className="text-[#0f766e] underline hover:no-underline"
               >
-                See the full Product Roadmap →
+                See the full Roadmap →
               </Link>
             </p>
             <Link
@@ -466,7 +466,7 @@ function PlatformBand() {
           The Common Ground Platform, Edition 1
         </h1>
         <p className="text-[#5a6472] text-[14px] mt-1 mb-5">
-          Nine planks. Tap one to see its policies.
+          Nine planks. Choose one to see its policies.
         </p>
 
         <ul className="list-none m-0 p-0 flex gap-3 overflow-x-auto snap-x pb-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3.5 sm:overflow-visible">

@@ -28,7 +28,7 @@ const SLIDES: Slide[] = [
     headline: "Americans agree on more than you think.",
     line: "88 federal policies have the support of more than two-thirds of both Republicans and Democrats.",
     img: "/images/slides/slide1-agreement.webp",
-    alt: "Two neighbours lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026.",
+    alt: "Two neighbors lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026.",
     href: "/platform/",
     credit: "Illustration generated with AI",
   },
@@ -56,7 +56,7 @@ const SLIDES: Slide[] = [
   },
   {
     eyebrow: "Who is being served?",
-    headline: "Taxes owed but never paid, and gains never taxed at all.",
+    headline: "Taxes owed but never paid, and gains that escape income tax entirely.",
     line: "$606 billion a year goes unpaid, more than half of it by the top 10%. Another $72.5 billion is never collected because gains are erased at death.",
     img: "/images/slides/slide5-tax.png",
     alt: "Left, a single stacked bar: $606 billion in taxes owed but not paid each year, with about $320 billion from the top 10% and about $170 billion from the top 1% highlighted. Right, $72.5 billion a year not collected because capital gains are erased when assets pass at death; a bar shows that the top 1% of households 55 and older hold about 44% of their age group's unrealized gains.",

@@ -39,6 +39,20 @@ export default function PledgeEmbed() {
       dynamicHeight: "1",
     });
     const incoming = new URLSearchParams(window.location.search);
+    // First-touch attribution persisted across navigation (cg_attr cookie, set
+    // on landing in layout.tsx): a Signer who arrived via a tagged ad on another
+    // page still carries the source into the Tally submission. Current-URL params
+    // win if present; the cookie fills any keys the current URL lacks.
+    try {
+      const m = document.cookie.match(/(?:^|; )cg_attr=([^;]*)/);
+      if (m) {
+        new URLSearchParams(decodeURIComponent(m[1])).forEach((v, k) => {
+          if (!incoming.has(k)) incoming.set(k, v);
+        });
+      }
+    } catch {
+      /* no-op */
+    }
     incoming.forEach((v, k) => opts.set(k, v));
     const src = `https://tally.so/embed/${TALLY_FORM_ID}?${opts.toString()}`;
     iframe.setAttribute("data-tally-src", src);

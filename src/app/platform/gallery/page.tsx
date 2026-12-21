@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import GalleryClient from "./GalleryClient";
 
 export const metadata: Metadata = {
-  title: "How is our government doing? | Common Ground",
+  title: "How is our government doing?",
   description:
     "Nine charts, one per plank, measuring how the United States is performing — each with its source. Open any chart, or jump to the plank that addresses it.",
 };

@@ -86,12 +86,17 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
     [count]
   );
   // A manual move also halts auto-rotation (QA #3 / WCAG 2.2.2).
+  // Fire a per-slide nav event (slide number + visitor set) on arrow/dot use;
+  // skip no-op taps on the current dot. Auto-rotation is intentionally untracked
+  // to keep event volume tied to real intent.
   const manualGo = useCallback(
     (next: number) => {
       setStopped(true);
+      const target = ((next % count) + count) % count;
+      if (target !== index) track("home_slide_nav", { slide: target + 1, set });
       go(next);
     },
-    [go]
+    [go, count, index, set]
   );
 
   useEffect(() => {

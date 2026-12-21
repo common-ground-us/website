@@ -62,7 +62,7 @@ export default function GalleryClient() {
           </h1>
           <p className="text-[#c7cfdc] text-[15px] mt-2 max-w-[640px]">
             Nine charts, one per plank — each measuring how the United States is
-            performing, with its source. Open any chart, or jump to the plank
+            performing, with its source. Expand any chart, or jump to the plank
             that addresses it.
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function GalleryClient() {
                   <button
                     type="button"
                     onClick={() => openChart(i)}
-                    aria-label={`Open chart: ${c.title}`}
+                    aria-label={`Expand chart: ${c.title}`}
                     className="block text-left p-2.5 hover:bg-[#fafbfc] focus-visible:outline-[#b22234]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -135,7 +135,7 @@ export default function GalleryClient() {
                         onClick={() => openChart(i)}
                         className="text-[12.5px] font-bold text-[#0f766e] hover:underline"
                       >
-                        ▸ Open chart
+                        ▸ Expand chart
                       </button>
                       <Link
                         href={`/platform/#plank-${c.slug}`}

@@ -111,6 +111,11 @@ export default function PlatformClient() {
             </p>
             <h1>The Common Ground Platform</h1>
             <p className="sub">
+              <b>What do Republicans and Democrats agree on?</b> 88 federal
+              policies, each backed by more than two-thirds of both parties
+              (Program for Public Consultation, 2026), organized into nine planks.
+            </p>
+            <p className="sub">
               Each section is a plank in the <b>Platform</b>
               {" "}— starting with: what is the problem we&apos;re trying to
               address?

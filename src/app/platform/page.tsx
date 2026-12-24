@@ -3,7 +3,10 @@ import Footer from "@/components/Footer";
 import PlatformClient from "./PlatformClient";
 
 export const metadata = {
-  title: "The Platform",
+  title: {
+    absolute:
+      "What do Republicans and Democrats agree on? The Common Ground Platform, Edition 1",
+  },
   description:
     "The Common Ground Platform — nine planks of federal policies with bipartisan supermajority support (more than two-thirds in both parties), with the data behind each and where it stands.",
   alternates: { canonical: "/platform/" },

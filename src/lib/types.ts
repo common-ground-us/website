@@ -59,6 +59,10 @@ export interface Policy {
   hasProscons: boolean;
   sourceBillsSummary: string;
 
+  // Optional per-policy SEO overrides (used by generateMetadata when present)
+  seoTitle?: string;
+  seoDescription?: string;
+
   surveys: SurveyResult[];
   externalPolls: ExternalPoll[];
   legislation: Legislation[];

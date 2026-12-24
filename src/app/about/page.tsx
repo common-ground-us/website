@@ -4,10 +4,10 @@ import Link from "next/link";
 
 export const metadata = {
   title: {
-    absolute: "About | Common Ground — What Americans Want from Their Government",
+    absolute: "What is Common-Ground.US? Nonpartisan, not a party or PAC | Common Ground",
   },
   description:
-    "Common Ground is a nonpartisan civic resource curating peer-reviewed research on what Americans want from their government. About the initiative.",
+    "Common-Ground.US is a nonpartisan, self-funded civic project. It shows the federal policies most Republicans and Democrats agree on, and helps citizens stand on them together.",
   alternates: { canonical: "/about/" },
 };
 
@@ -22,6 +22,11 @@ export default function AboutPage() {
           </h1>
 
           <div className="prose prose-lg max-w-none text-[#4a5568] space-y-6">
+            <p className="text-lg font-medium text-[#1a2a4a]">
+              Common-Ground.US is a nonpartisan, self-funded civic project, not a
+              political party or a PAC. We show what Americans of both parties
+              agree on, and help citizens stand on it together.
+            </p>
             {/* Section 1 — What we are */}
             <h2 className="text-2xl font-display font-bold text-[#1a2a4a]">
               What we are

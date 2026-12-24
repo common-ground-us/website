@@ -24,13 +24,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const policy = allPolicies.find((p) => p.id === id);
   if (!policy) return {};
+  const metaTitle = policy.seoTitle ?? policy.policyTitle;
+  const metaDescription =
+    policy.seoDescription ||
+    policy.proscons?.briefingSummary?.slice(0, 160) ||
+    policy.surveys[0]?.questionText?.slice(0, 160);
   return {
-    title: policy.policyTitle,
-    description: policy.proscons?.briefingSummary?.slice(0, 160) || policy.surveys[0]?.questionText?.slice(0, 160),
+    title: metaTitle,
+    description: metaDescription,
     alternates: { canonical: `/policies/${id}/` },
     openGraph: {
-      title: `${policy.policyTitle} | Common Ground`,
-      description: policy.proscons?.briefingSummary?.slice(0, 160) || undefined,
+      title: `${metaTitle} | Common Ground`,
+      description: metaDescription || undefined,
     },
   };
 }

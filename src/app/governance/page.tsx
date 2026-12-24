@@ -3,9 +3,9 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Governance Principles",
+  title: "How Common Ground works: governance, independence and funding",
   description:
-    "How Common Ground is built to be trusted — structurally, not rhetorically.",
+    "Who runs Common Ground, how the Platform is chosen, and how we stay independent: self-funded, no donations, no party.",
   alternates: { canonical: "/governance/" },
 };
 

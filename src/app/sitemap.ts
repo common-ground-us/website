@@ -20,7 +20,7 @@ const staticPaths = [
   "research/",
   "roadmap/",
   "get-involved/",
-  "recognizing-common-ground/",
+  "why-common-ground-exists/",
   "contact/",
   "privacy/",
   "terms/",

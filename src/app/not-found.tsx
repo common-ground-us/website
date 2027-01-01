@@ -29,10 +29,10 @@ export default function NotFound() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
             <Link
-              href="/recognizing-common-ground/"
+              href="/why-common-ground-exists/"
               className="inline-flex items-center justify-center px-5 py-2.5 bg-[#1a2a4a] text-white font-semibold rounded-lg hover:bg-[#2a3f6e] transition-colors"
             >
-              Read &ldquo;Recognizing Common Ground&rdquo;
+              Read &ldquo;Why Common Ground exists&rdquo;
             </Link>
             <Link
               href="/get-involved/"
@@ -41,7 +41,7 @@ export default function NotFound() {
               Stand Up and Be Counted
             </Link>
           </div>
-          <p className="text-[#718096] mt-6 text-sm">
+          <p className="text-[#5A6472] mt-6 text-sm">
             Or go to the{" "}
             <Link href="/" className="underline underline-offset-2 hover:text-[#4a5568]">
               home page

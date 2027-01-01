@@ -44,7 +44,7 @@ export default function GetInvolvedPage() {
           <details className="group border border-[#e2e8f0] rounded-xl mb-6 bg-white">
             <summary className="cursor-pointer list-none px-5 py-4 font-display font-semibold text-[#1a2a4a] flex items-center justify-between">
               Why the Declaration matters
-              <span className="text-[#718096] transition-transform group-open:rotate-180">▾</span>
+              <span className="text-[#5A6472] transition-transform group-open:rotate-180">▾</span>
             </summary>
             <div className="px-5 pb-5 pt-0 text-[#4a5568] leading-relaxed space-y-4 border-t border-[#e2e8f0]">
               <p className="pt-4">
@@ -63,7 +63,7 @@ export default function GetInvolvedPage() {
               <p>
                 More information{" "}
                 <a
-                  href="/recognizing-common-ground/"
+                  href="/why-common-ground-exists/"
                   className="text-[#b22234] underline underline-offset-2 hover:text-[#8e1b29]"
                 >
                   &ldquo;Recognizing Common Ground&rdquo; →
@@ -88,7 +88,7 @@ export default function GetInvolvedPage() {
 
             <PledgeEmbed />
 
-            <p className="text-sm text-[#718096] mt-4">
+            <p className="text-sm text-[#5A6472] mt-4">
               Privacy: your name and state are listed publicly on the Declaration List;
               your email and ZIP are not. You can opt out at any time.{" "}
               <a
@@ -99,7 +99,7 @@ export default function GetInvolvedPage() {
               </a>
               .
             </p>
-            <p className="text-sm text-[#718096] mt-4 pt-4 border-t border-[#edf2f7]">
+            <p className="text-sm text-[#5A6472] mt-4 pt-4 border-t border-[#edf2f7]">
               Changed your mind? Email{" "}
               <a
                 href="mailto:service@common-ground.us?subject=opt-out"

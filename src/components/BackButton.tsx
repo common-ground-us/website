@@ -8,7 +8,7 @@ export default function BackButton() {
   return (
     <button
       onClick={() => router.back()}
-      className="inline-flex items-center gap-1.5 text-sm text-[#718096] hover:text-[#1a2a4a] transition-colors"
+      className="inline-flex items-center gap-1.5 text-sm text-[#5A6472] hover:text-[#1a2a4a] transition-colors"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

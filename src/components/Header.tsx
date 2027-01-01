@@ -8,8 +8,8 @@ import AppBackBar from "./AppBackBar";
 import { track } from "@/lib/track";
 
 const ESSAY_LINK = {
-  href: "/recognizing-common-ground/",
-  label: "Recognizing Common Ground",
+  href: "/why-common-ground-exists/",
+  label: "Why Common Ground exists",
 };
 
 // Desktop top row: the section links (essay lives on the 2nd row).

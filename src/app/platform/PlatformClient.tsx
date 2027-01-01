@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { MouseEvent as RMouseEvent, KeyboardEvent as RKeyboardEvent } from "react";
 import "./platform.css";
 import { CHARTS } from "./platformCharts";
 import { planksHTML, footHTML, snapshotHTML } from "./platformRender";
@@ -37,6 +38,50 @@ export default function PlatformClient() {
   const setMode = useCallback((m: Mode) => {
     setModeState(m);
     track("platform_mode_change", { mode: m });
+  }, []);
+
+  // Snapshot doubles as a table of contents: tapping a plank heading switches to
+  // Presentation and scrolls to that plank. Delegated, since the snapshot markup
+  // is static HTML. Double rAF lets the planks render before we scroll.
+  const jumpToPlank = useCallback((id: string) => {
+    setModeState("pres");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document
+          .getElementById(id)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }),
+    );
+  }, []);
+  const onSnapClick = useCallback(
+    (e: RMouseEvent<HTMLDivElement>) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-jump]");
+      if (el?.dataset.jump) jumpToPlank(el.dataset.jump);
+    },
+    [jumpToPlank],
+  );
+  const onSnapKey = useCallback(
+    (e: RKeyboardEvent<HTMLDivElement>) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-jump]");
+      if (el?.dataset.jump) {
+        e.preventDefault();
+        jumpToPlank(el.dataset.jump);
+      }
+    },
+    [jumpToPlank],
+  );
+
+  // On phones, open in Snapshot — the one-page overview that lets you get your
+  // bearings — rather than the long Presentation scroll. (Analysis is also
+  // disabled on phones; it's a desktop detail view.) Set without firing a
+  // mode-change event, since this is an automatic default, not a user choice.
+  useEffect(() => {
+    try {
+      if (window.matchMedia("(max-width: 640px)").matches) setModeState("snap");
+    } catch {
+      /* no-op */
+    }
   }, []);
 
   const openChart = useCallback(
@@ -111,19 +156,24 @@ export default function PlatformClient() {
             </p>
             <h1>The Common Ground Platform</h1>
             <p className="sub">
-              <b>What do Republicans and Democrats agree on?</b> 88 federal
-              policies, each backed by more than two-thirds of both parties
-              (Program for Public Consultation, 2026), organized into nine planks.
-            </p>
-            <p className="sub">
-              Each section is a plank in the <b>Platform</b>
-              {" "}— starting with: what is the problem we&apos;re trying to
-              address?
+              <b>What do Republicans and Democrats agree on?</b> More than
+              we&apos;re told. Researchers at the University of Maryland&apos;s
+              Program for Public Consultation found 88 federal policies backed by
+              more than two-thirds of both parties. We&apos;ve taken policies with
+              that kind of support, from their work and other leading research, and
+              organized them into nine planks, each on an issue Americans care
+              about. Every plank starts with the problem it addresses.
             </p>
             <p className="src">
-              Platform bar: more than two-thirds support in <em>both</em> parties.
-              Sources: Program for Public Consultation / Voice of the People (U.
-              Maryland); legislative status from Congress. Compiled December 10, 2026.
+              Our criteria: every policy on the Platform has the support of more
+              than two-thirds of both Republicans and Democrats, and respects
+              individual constitutional rights.{" "}
+              <a href="/governance/platform-rationale/">
+                How we chose each policy, and what we left out →
+              </a>{" "}
+              Sources: Program for Public Consultation / Voice of the People
+              (University of Maryland) and others, cited in each plank; legislative
+              status from Congress. Published January 4, 2027.
             </p>
             {DISCUSS_ENABLED && (
               <p className="discuss-hook">
@@ -152,10 +202,12 @@ export default function PlatformClient() {
                 className={"seg-btn" + (mode === "ana" ? " active" : "")}
                 role="radio"
                 aria-checked={mode === "ana"}
+                data-seg="ana"
                 onClick={() => setMode("ana")}
               >
                 <span className="seg-name">▥ Analysis</span>
                 <span className="seg-desc">all the numbers</span>
+                <span className="seg-smhint">desktop only</span>
               </button>
               <button
                 className={"seg-btn" + (mode === "snap" ? " active" : "")}
@@ -173,7 +225,7 @@ export default function PlatformClient() {
         <div className="key">
           <span className="pill plat">In Platform · &gt;⅔ both parties</span>
           <span className="pill maj">Bipartisan majority · Congress could add</span>
-          <span className="pill excl">Excluded · not bipartisan</span>
+          <span className="pill excl">Not on the Platform</span>
           <span style={{ marginLeft: 6 }}></span>
           <span className="pill win">✓ Legislative win</span>
           <span style={{ color: "var(--muted)" }}>
@@ -183,7 +235,12 @@ export default function PlatformClient() {
 
         <div id="planks" dangerouslySetInnerHTML={{ __html: PLANKS_HTML }} />
         <div className="foot" id="foot" dangerouslySetInnerHTML={{ __html: FOOT_HTML }} />
-        <div id="snapshot" dangerouslySetInnerHTML={{ __html: SNAPSHOT_HTML }} />
+        <div
+          id="snapshot"
+          onClick={onSnapClick}
+          onKeyDown={onSnapKey}
+          dangerouslySetInnerHTML={{ __html: SNAPSHOT_HTML }}
+        />
 
         <div className="standcta">
           <p className="standcta-lead">

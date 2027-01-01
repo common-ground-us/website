@@ -44,7 +44,7 @@ export const planks: Plank[] = [
   after:"Where people across the spectrum agree is on <b>integrity</b> — a government that lives by the rules it sets for everyone else. Holding Supreme Court justices to the same ethics code as other judges (<b>85%</b>) and term limits for Congress (<b>82%</b>) both draw supermajorities in <i>both</i> parties, because nobody, left or right, thinks the powerful should get a private set of rules.",
   subs:[
     {dim:"Ethics", actor:"the official", rows:[
-      {pol:"Ban members of Congress from trading individual stocks",act:"Official",s:76,r:78,d:75,bar:"yes",src:{l:"Program for Public Consultation, 2026",h:"https://publicconsultation.org"},status:"win",pill:"✓ Passed House",statusText:"Passed House Jul 22, 2026; Senate cloture failed 53–47, Sept 30, 2026; passed House again Dec 9, 2026, 296–126",bill:"stock-trading ban",billHref:"https://www.politico.com/live-updates/2026/07/22/congress/house-votes-to-restrict-congress-ability-to-purchase-and-sell-stocks-01008697"},
+      {pol:"Ban members of Congress from trading individual stocks",act:"Official",s:76,r:78,d:75,bar:"yes",src:{l:"Program for Public Consultation, 2026",h:"https://publicconsultation.org"},status:"win",pill:"✓ Passed House",statusText:"Passed House Jul 22, 2026; Senate cloture failed 53–47, Sept 30, 2026; passed House again Dec 9, 2026, 296–126; the Senate did not act before the Congress ended",bill:"stock-trading ban",billHref:"https://www.politico.com/live-updates/2026/07/22/congress/house-votes-to-restrict-congress-ability-to-purchase-and-sell-stocks-01008697"},
       {pol:"Require Supreme Court justices to follow the same ethics rules as other federal judges",act:"Official",s:85,r:87,d:86,bar:"yes",tier:"platform",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://publicconsultation.org/common-ground/the-national-common-ground/"},bill:"SCERT Act *",note:"Uses the “same rules as other judges” wording (<b>87% R · 86% D</b>); a broader “binding ethics code” framing polls lower. The stronger, more neutral wording is the one shown."},
       {pol:"Term limits for members of Congress (const. amendment)",act:"Official",s:82,r:85,d:83,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://publicconsultation.org/united-states/congressional-term-limits/"},bill:"H.J.Res (various)"},
     ]},
@@ -53,9 +53,10 @@ export const planks: Plank[] = [
 },
 {
   name:MIP, idx:"Plank 2", color:"mip", tag:"Political power should track votes, not wallets.",
-  chart:{href:"CommonGround_ElectionCostPerVoter_v1.html",label:"The problem, measured: the cost of our elections",context:"US elections cost about $60 per eligible voter — 20-plus times Britain's — and the US alone among peers sets no limit on how long a campaign can run."},
+  chart:{href:"CommonGround_ElectionCostPerVoter_v1.html",label:"The problem, measured: the cost of our elections",context:"In 2024, American federal campaigns spent about $60 for every eligible voter; Britain, France and Canada each spent less than $4."},
   chart2:{href:"CommonGround_CallTime_v2.html",label:"A second look: a member's working day",context:"Raising that money is a job in itself: new House members have been advised to spend about four hours a day dialing donors, and members of both parties say three to five hours is typical. The money comes from very few people — about one adult in eighty giving more than $200 in 2024, with 300 billionaire families supplying nearly a fifth of all contributions."},
-  lede:"US federal elections cost about <b>$60 per eligible voter</b> in 2024 — more than 20 times Britain's. And the US is the only peer democracy with <b>no limit on campaign length</b>; Japan's official campaign lasts 12 days. The worry underneath is simple: that political power follows money instead of votes. A member who must raise millions depends on those who can give it; members of both parties describe three to five hours a day of call time as typical, and both keep call suites near the Capitol. (DCCC orientation guidance, 2013; Huffington Post, 2013; OpenSecrets/FEC via the New York Times, 2026.)",
+  chart3:{href:"CommonGround_CampaignLength_v1.html",label:"A third look: how long our campaigns run",context:"Other democracies limit the campaign to a few weeks. The US has no limit, and campaigns run for years."},
+  lede:"US federal campaigns spent about <b>$60 per eligible voter</b> in 2024; Britain, France and Canada each spent less than $4. And the US is the only peer democracy with <b>no limit on campaign length</b> — other democracies limit the campaign to a few weeks, while US campaigns run for years. The worry underneath is simple: that political power follows money instead of votes. A member who must raise millions depends on those who can give it; members of both parties describe three to five hours a day of call time as typical, and both keep call suites near the Capitol. (DCCC orientation guidance, 2013; Huffington Post, 2013; OpenSecrets/FEC via the New York Times, 2026.)",
   grid:{
     harms:[
       {nm:"Influence", ds:"Money buys outcomes out of proportion to votes."},
@@ -72,7 +73,7 @@ export const planks: Plank[] = [
       {pol:"Verify donor identity to block fraud / foreign donations",act:"Donor",s:79,r:85,d:77,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2018",h:"https://publicconsultation.org/wp-content/uploads/2020/04/Campaign_Finance_Report_0518.pdf"},bill:"—",note:"Not in the 2026 core set — carried from Program for Public Consultation 2018."},
     ]},
     {dim:"Influence", actor:"donor", rows:[
-      {pol:"Ban foreign money in state / local ballot measures",act:"Donor",s:80,r:77,d:84,bar:"yes",status:"win",pill:"✓ Passed House",statusText:"Passed House unanimously · Jul 13 2026 · awaiting Senate",src:{l:"Program for Public Consultation, 2021",h:"https://publicconsultation.org/united-states/foreign-funding-of-ballot-initiatives/"},bill:"H.R. 3535 — Stop Foreign Funds in Elections Act"},
+      {pol:"Ban foreign money in state / local ballot measures",act:"Donor",s:80,r:77,d:84,bar:"yes",status:"win",pill:"✓ Passed House",statusText:"Passed House unanimously; the Senate did not act before the Congress ended",src:{l:"Program for Public Consultation, 2021",h:"https://publicconsultation.org/united-states/foreign-funding-of-ballot-initiatives/"},bill:"H.R. 3535 — Stop Foreign Funds in Elections Act"},
       {pol:"Amend Constitution to overturn Citizens United / regulate spending",act:"Donor / intermediary",s:82,r:82,d:85,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://www.common-ground.us/"},bill:"Democracy For All Amdt *",note:"PPC national survey, February 2026: <b>82% overall, 82% R</b> — now clears the Platform (up from 66% R in 2018). The catch is feasibility: a constitutional amendment is a steep road, so the durable complement is court-proof disclosure legislation."},
     ]},
     {dim:"Lobbying & the revolving door", actor:"the intermediary channel of influence", rows:[
@@ -114,7 +115,7 @@ export const planks: Plank[] = [
       {pol:"Fund low-cost / free substance-abuse treatment ($13B)",act:"Government",s:75,r:69,d:83,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://www.common-ground.us/"},bill:"—"},
       {pol:"Renew enhanced ACA premium subsidies",act:"Government / insurers",s:81,r:73,d:90,bar:"yes",status:"Temporary — enhanced subsidies expired end 2025",src:{l:"Program for Public Consultation, 2026",h:"https://www.common-ground.us/"},bill:"—"},
     ]},
-    {empty:"Strong bipartisan candidates still to verify here: pre-existing-condition protection and surprise-billing bans (already law — the No Surprises Act)."},
+    {empty:"Already enacted here: protection for pre-existing conditions, and a ban on surprise medical bills (the No Surprises Act)."},
   ],
 },
 {
@@ -192,7 +193,7 @@ export const planks: Plank[] = [
     {nm:"Opportunity & skills", ds:"A real chance to get ahead — apprenticeships, training, infrastructure, and affordable paths up."},
     {nm:"A security floor", ds:"A floor so one setback isn't ruin — protect the safety net people paid into, so taking a risk isn't a gamble with everything."},
   ],
-  after:"The tone is <b>hope, not grievance.</b> Conservatives back these as <b>investments that build self-reliance and reduce dependency</b> — not handouts — which is what keeps them bipartisan. The proof is in the safety-net rows: the same “higher earners pay a bit more” idea draws <b>79% of Republicans</b> when it's “fund Social Security,” but far fewer when it's “tax the rich.” Same policy, honest framing. (A strong-families theme — the child tax credit, paid family leave — is a natural addition here.)",
+  after:"The tone is <b>hope, not grievance.</b> Conservatives back these as <b>investments that build self-reliance and reduce dependency</b> — not handouts — which is what keeps them bipartisan. The proof is in the safety-net rows: the same “higher earners pay a bit more” idea draws <b>79% of Republicans</b> when it's “fund Social Security,” but far fewer when it's “tax the rich.” Same policy, honest framing.",
   subs:[
     {dim:"Opportunity & skills", actor:"a real chance to get ahead", rows:[
       {pol:"Fund apprenticeships & job training",act:"Government / workers",rdtext:"split unconfirmed",bar:"yes",tier:"candidate",status:"Split unconfirmed",src:{l:"no gold-standard poll"},bill:"—",note:"Bipartisan by reputation (JFF and others), but no cited Pew/Gallup/NORC party split. Candidate, not counted on the Platform."},
@@ -238,7 +239,7 @@ export const planks: Plank[] = [
     ]},
     {dim:"Excluded — the wedge issues", actor:"the product fight, not the person", rows:[
       {pol:"Assault-weapons ban",act:"ban a category of gun",s:52,rdtext:"R 27 · D 82 (2024)",bar:"no",src:{l:"Gallup 2024",h:"https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx"},status:"Not bipartisan — R 27%, and falling since 2019",bill:"H.R. 3115 (2025)",billHref:"https://www.congress.gov/bill/119th-congress/house-bill/3115",below:true},
-      {pol:"National gun registry",act:"—",rdtext:"divided",bar:"no",src:{l:"(verify)"},status:"Wedge",bill:"—",below:true},
+      {pol:"Ban high-capacity magazines (10+ rounds)",act:"ban a category of hardware",s:62,rdtext:"R 45 · D 85 (2023)",bar:"no",status:"Not bipartisan — same product-ban pattern as the assault-weapons row",src:{l:"Pew 2023",h:"https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"},bill:"—",below:true},
     ]},
   ],
 },
@@ -261,6 +262,7 @@ export const planks: Plank[] = [
       {pol:"Make Election Day a federal holiday",act:"—",s:74,r:74,d:76,bar:"yes",status:"Not yet assessed",src:{l:"Pew 2025",h:"https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"},bill:"—"},
       {pol:"Modernize the Electoral Count Act",act:"—",rdtext:"enacted — bipartisan",bar:"yes",status:"win",pill:"✓ Enacted",statusText:"Electoral Count Reform Act 2022 — bipartisan fix to the 1887 law (clarified the VP's ceremonial role, raised the objection threshold); enacted in the Dec 2022 year-end package",src:{l:"enacted 2022"},bill:"ECRA 2022"},
       {pol:"Independent redistricting commissions (end gerrymandering)",act:"—",s:81,r:81,d:83,bar:"yes",status:"Not yet assessed",src:{l:"Program for Public Consultation, 2026",h:"https://www.common-ground.us/"},bill:"—"},
+      {pol:"Proof of citizenship when registering to vote for the first time",act:"—",s:83,r:96,d:66,bar:"yes",status:"Single source (Gallup 2024) — Pew has not asked. The all-registrants, documents-required version (SAVE Act) does not clear: 59% overall, D 35% (YouGov, Mar 2026)",src:{l:"Gallup 2024",h:"https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx"},bill:"—"},
     ]},
     {dim:"Bipartisan majority — Congress could add", actor:"over half in both, under ⅔ on one side", rows:[
       {pol:"Restore voting rights after a felony sentence is served",act:"—",s:66,r:56,d:77,bar:"no",tier:"majority",status:"Not yet assessed",src:{l:"Pew 2025",h:"https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"},bill:"—"},
@@ -270,7 +272,6 @@ export const planks: Plank[] = [
       {pol:"Automatic &amp; same-day voter registration",act:"—",s:59,rdtext:"R 42 · D 77",bar:"no",status:"Wedge — R under 50%",src:{l:"Pew 2025",h:"https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"},bill:"—",below:true},
       {pol:"Remove inactive voters from the rolls (“purge”)",act:"—",s:43,rdtext:"R 63 · D 24",bar:"no",status:"Wedge — D 24% (fear of wrongful purges)",src:{l:"Pew 2025",h:"https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"},bill:"—",below:true},
       {pol:"Ban ballot collection (“harvesting”)",act:"—",s:45,rdtext:"R 55 · D 37",bar:"no",status:"Wedge — D under 50%",src:{l:"Pew 2025",h:"https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"},bill:"—",below:true},
-      {pol:"Documentary proof-of-citizenship to register (SAVE Act)",act:"—",rdtext:"slim majority; D-divided",bar:"no",status:"Wedge — contested; no gold-standard R/D split",src:{l:"(verify)"},bill:"SAVE Act",below:true},
     ]},
   ],
 },
@@ -304,7 +305,7 @@ export const planks: Plank[] = [
     ]},
     {dim:"Excluded — the wedge issues", actor:"everything coded as compulsion", rows:[
       {pol:"“Prioritize renewables over fossil fuels” (the slogan)",act:"—",s:57,rdtext:"R 28",bar:"no",status:"Same goal as every item above — but this framing loses Republicans",src:{l:"Pew 2026",h:"https://www.pewresearch.org/science/2026/04/03/americans-shifting-views-on-energy-issues/"},bill:"—",below:true},
-      {pol:"Carbon tax · fossil-fuel bans · gas-car phase-out mandates",act:"—",rdtext:"R opposed",bar:"no",status:"Wedge — the “mandate” cluster",src:{l:"(verify)"},bill:"—",below:true},
+      {pol:"Fossil-fuel phase-out · gas-car phase-out mandates",act:"—",rdtext:"R 84% opposed · D 54 favor (gas cars)",bar:"no",status:"Wedge — the “mandate” cluster. 34% favor ending new gas-car production by 2035 (2025); 31% favor phasing out fossil fuels entirely (2023)",src:{l:"Pew 2025",h:"https://www.pewresearch.org/science/2025/06/05/americans-interest-in-purchasing-electric-and-hybrid-vehicles/"},bill:"—",below:true},
     ]},
   ],
 },

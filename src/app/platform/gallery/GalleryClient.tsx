@@ -17,7 +17,7 @@ type Chart = {
 // approved gallery copy (teal US highlight, sourced).
 const CHARTS: Chart[] = [
   { png: "gov-alignment", plank: "Government Performance", chip: "Gov Performance", title: "Whose preferences become policy?", caption: "Across 1,779 policy questions, average citizens had little independent influence on federal law.", slug: "government-performance" },
-  { png: "election-cost-per-voter", plank: "Money in Politics", chip: "Money in Politics", title: "The cost of our elections", caption: "US elections cost about $60 per eligible voter — 20-plus times Britain's.", slug: "money-in-politics" },
+  { png: "election-cost-per-voter", plank: "Money in Politics", chip: "Money in Politics", title: "The cost of our elections", caption: "US elections cost about $60 per eligible voter; Britain, France and Canada each spent less than $4.", slug: "money-in-politics" },
   { png: "value-gap", plank: "Healthcare", chip: "Healthcare", title: "The health value gap", caption: "We pay 88% more per person than peers and live 3.7 years less. Not all of the life-expectancy gap comes from health care; all of the spending gap does.", slug: "healthcare" },
   { png: "immigration-backlog", plank: "Immigration & Border", chip: "Immigration", title: "The immigration court backlog", caption: "Just under 3 million cases are pending, the average waiting roughly 940 days.", slug: "immigration-and-border" },
   { png: "topshare-1", plank: "An Honest System", chip: "Honest System", title: "Income concentration", caption: "The top 1% receive 20.7% of US income — the highest share among wealthy democracies. That's a design choice we are making.", slug: "an-honest-system" },

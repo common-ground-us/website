@@ -28,9 +28,8 @@ const SLIDES: Slide[] = [
     headline: "Americans agree on more than you think.",
     line: "88 federal policies have the support of more than two-thirds of both Republicans and Democrats.",
     img: "/images/slides/slide1-agreement.webp",
-    alt: "Two neighbors lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026.",
+    alt: "Two neighbors lean over a kitchen table, talking across a printed page that reads '88 policies we both support.' Source: Program for Public Consultation, University of Maryland, 2026. Illustration generated with AI.",
     href: "/platform/",
-    credit: "Illustration generated with AI",
   },
   {
     headline: "We misjudge each other.",
@@ -64,7 +63,7 @@ const SLIDES: Slide[] = [
   },
   {
     headline: "Change is possible.",
-    line: "78% of Republicans and 75% of Democrats want to ban stock trading by members of Congress. On December 9 the House passed a ban, 296\u2013126, a year after a rank-and-file petition put it on the agenda; the Senate has not voted.",
+    line: "78% of Republicans and 75% of Democrats want to ban stock trading by members of Congress. The House passed a ban, 296\u2013126; the Senate never voted, and both chambers\u2019 new majorities call it a first-month priority.",
     img: "/images/slides/slide6-stock.png",
     alt: "A vertical timeline with five steps: December 2025, a rank-and-file petition to force a vote; July 2026, the House passes a first version 232\u2013198 and the Senate declines to take it up; December 9, 2026, the House passes the ban 296\u2013126, checked; December 10 and 16, the Senate blocks fast passage; January 2027, the next Congress. Caption: 76% support the ban, 78% of Republicans and 75% of Democrats.",
     href: "/platform/#plank-government-performance",
@@ -183,7 +182,7 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
                     </span>
                   </button>
                   {slide.credit && (
-                    <p className="font-sans text-[11px] leading-snug text-[#718096] mt-1.5 text-center sm:text-right">
+                    <p className="font-sans text-[11px] leading-snug text-[#5A6472] mt-1.5 text-center sm:text-right">
                       {slide.credit}
                     </p>
                   )}

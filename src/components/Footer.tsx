@@ -24,6 +24,22 @@ export default function Footer() {
             <ul className="flex flex-wrap justify-center gap-4 list-none m-0 p-0">
               <li>
                 <Link
+                  href="/privacy/"
+                  className="hover:text-white transition-colors focus-visible:outline-white"
+                >
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact/"
+                  className="hover:text-white transition-colors focus-visible:outline-white"
+                >
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about/"
                   className="hover:text-white transition-colors focus-visible:outline-white"
                 >

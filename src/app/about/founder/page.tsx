@@ -125,10 +125,10 @@ export default function FounderPage() {
 
           <div className="mt-4">
             <Link
-              href="/recognizing-common-ground/"
+              href="/why-common-ground-exists/"
               className="text-[#b22234] underline underline-offset-2 hover:no-underline"
             >
-              Read the fuller case → Recognizing Common Ground
+              Read the fuller case → Why Common Ground exists
             </Link>
           </div>
 

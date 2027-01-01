@@ -58,7 +58,7 @@ function CategoryTabs({
       <button
         onClick={() => scroll("left")}
         aria-label="Scroll tabs left"
-        className={`shrink-0 flex items-center justify-center w-9 bg-white border-r border-[#e2e8f0] text-[#718096] hover:text-[#1a2a4a] hover:bg-[#f5f6f8] transition-all ${
+        className={`shrink-0 flex items-center justify-center w-9 bg-white border-r border-[#e2e8f0] text-[#5A6472] hover:text-[#1a2a4a] hover:bg-[#f5f6f8] transition-all ${
           canScrollLeft ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -81,7 +81,7 @@ function CategoryTabs({
           className={`shrink-0 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b22234] ${
             categoryFilter === ""
               ? "border-[#1a2a4a] text-[#1a2a4a]"
-              : "border-transparent text-[#718096] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
+              : "border-transparent text-[#5A6472] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
           }`}
         >
           All
@@ -98,13 +98,13 @@ function CategoryTabs({
               className={`shrink-0 flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b22234] ${
                 isActive
                   ? "border-[#1a2a4a] text-[#1a2a4a]"
-                  : "border-transparent text-[#718096] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
+                  : "border-transparent text-[#5A6472] hover:text-[#1a2a4a] hover:border-[#e2e8f0]"
               }`}
             >
               {cat}
               <span
                 className={`text-xs rounded-full px-1.5 py-0.5 tabular-nums leading-none ${
-                  isActive ? "bg-[#1a2a4a] text-white" : "bg-[#f5f6f8] text-[#718096]"
+                  isActive ? "bg-[#1a2a4a] text-white" : "bg-[#f5f6f8] text-[#5A6472]"
                 }`}
               >
                 {count}
@@ -118,7 +118,7 @@ function CategoryTabs({
       <button
         onClick={() => scroll("right")}
         aria-label="Scroll tabs right"
-        className={`shrink-0 flex items-center justify-center w-9 bg-white border-l border-[#e2e8f0] text-[#718096] hover:text-[#1a2a4a] hover:bg-[#f5f6f8] transition-all ${
+        className={`shrink-0 flex items-center justify-center w-9 bg-white border-l border-[#e2e8f0] text-[#5A6472] hover:text-[#1a2a4a] hover:bg-[#f5f6f8] transition-all ${
           canScrollRight ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -179,12 +179,19 @@ function HomeSearch() {
   const [results, setResults] = useState<Policy[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Sync filter state to URL so it persists on back navigation
+  // Sync filter state to URL so it persists on back navigation. Start from the
+  // CURRENT query string and only touch the three filter keys, so attribution
+  // params (utm_*, src, fbclid, …) that a tagged link lands with are preserved
+  // rather than wiped — otherwise GA4 loses the source for every short link
+  // (/fb, /x, /ig, …) and ad that lands on the home page.
   useEffect(() => {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(window.location.search);
     if (query) params.set("q", query);
+    else params.delete("q");
     if (categoryFilter) params.set("category", categoryFilter);
+    else params.delete("category");
     if (sortKey && sortKey !== "support-desc") params.set("sort", sortKey);
+    else params.delete("sort");
     const search = params.toString();
     const newUrl = search ? `/?${search}` : "/";
     window.history.replaceState(null, "", newUrl);
@@ -256,7 +263,7 @@ function HomeSearch() {
             <div className="relative">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#718096]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#5A6472]"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -273,7 +280,7 @@ function HomeSearch() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Try &quot;tax&quot;, &quot;medicare&quot;, &quot;energy&quot;…"
                 aria-label="Search policies"
-                className="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-[#cfd6e0] text-[#1a2a4a] placeholder-[#718096] text-base focus:outline-none focus:ring-2 focus:ring-[#b22234]"
+                className="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-[#cfd6e0] text-[#1a2a4a] placeholder-[#5A6472] text-base focus:outline-none focus:ring-2 focus:ring-[#b22234]"
               />
             </div>
           </div>
@@ -296,11 +303,11 @@ function HomeSearch() {
         {/* Results */}
         <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
           {loading ? (
-            <p className="text-[#718096]">Loading policies…</p>
+            <p className="text-[#5A6472]">Loading policies…</p>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <p className="text-sm text-[#718096]" aria-live="polite">
+                <p className="text-sm text-[#5A6472]" aria-live="polite">
                   {results.length === 0
                     ? "No policies found."
                     : `${results.length} polic${results.length === 1 ? "y" : "ies"} found`}
@@ -320,7 +327,7 @@ function HomeSearch() {
                   <div className="flex items-center gap-2">
                     <label
                       htmlFor="sort-select"
-                      className="text-sm text-[#718096] whitespace-nowrap"
+                      className="text-sm text-[#5A6472] whitespace-nowrap"
                     >
                       Sort by
                     </label>
@@ -341,7 +348,7 @@ function HomeSearch() {
               </div>
 
               {results.length === 0 ? (
-                <div className="py-16 text-center text-[#718096]">
+                <div className="py-16 text-center text-[#5A6472]">
                   <p className="text-lg font-medium mb-2">No results found</p>
                   <p className="text-sm">Try a different search term or category.</p>
                 </div>
@@ -406,7 +413,7 @@ function HomeHero() {
   const essay =
     visitorSet === "C"
       ? { href: "/get-involved/", label: "Bring someone with you →" }
-      : { href: "/recognizing-common-ground/", label: "Why Common Ground exists →" };
+      : { href: "/why-common-ground-exists/", label: "Why Common Ground exists →" };
 
   return (
     <section className="bg-[#1a2a4a] text-white">
@@ -486,7 +493,7 @@ function PlatformBand() {
                 <span className="hidden sm:block text-[12.5px] text-[#1a2a4a] leading-snug mt-1.5 font-medium">
                   {p.policy}
                   {p.sub && (
-                    <span className="block text-[11.5px] text-[#718096] font-normal italic mt-0.5">
+                    <span className="block text-[11.5px] text-[#5A6472] font-normal italic mt-0.5">
                       {p.sub}
                     </span>
                   )}
@@ -496,7 +503,7 @@ function PlatformBand() {
           ))}
         </ul>
 
-        <p className="hidden sm:block text-[11.5px] text-[#718096] mt-3">
+        <p className="hidden sm:block text-[11.5px] text-[#5A6472] mt-3">
           Policy support: PPC national survey, February 2026.
         </p>
 

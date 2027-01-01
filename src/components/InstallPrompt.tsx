@@ -67,7 +67,7 @@ export function InstallPrompt() {
             <p className="text-sm font-semibold text-[#1a2a4a]">
               Install Common Ground
             </p>
-            <p className="text-xs text-[#718096] mt-1">
+            <p className="text-xs text-[#5A6472] mt-1">
               Tap{" "}
               <svg
                 className="inline w-4 h-4 -mt-0.5"
@@ -87,7 +87,7 @@ export function InstallPrompt() {
           </div>
           <button
             onClick={handleDismiss}
-            className="text-[#718096] hover:text-[#1a2a4a] p-1"
+            className="text-[#5A6472] hover:text-[#1a2a4a] p-1"
             aria-label="Dismiss"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,7 +114,7 @@ export function InstallPrompt() {
           <p className="text-sm font-semibold text-[#1a2a4a]">
             Install Common Ground
           </p>
-          <p className="text-xs text-[#718096] mt-1">
+          <p className="text-xs text-[#5A6472] mt-1">
             Access all policies offline — even without internet
           </p>
         </div>
@@ -126,7 +126,7 @@ export function InstallPrompt() {
         </button>
         <button
           onClick={handleDismiss}
-          className="text-[#718096] hover:text-[#1a2a4a] p-1"
+          className="text-[#5A6472] hover:text-[#1a2a4a] p-1"
           aria-label="Dismiss"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

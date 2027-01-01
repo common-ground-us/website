@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Header from "@/components/Header";
 import ThankYouAnalytics from "./ThankYouAnalytics";
+import SignerCount from "./SignerCount";
 import "./thank-you.css";
 
 export const metadata: Metadata = {
@@ -20,7 +21,6 @@ export const metadata: Metadata = {
 
 /* ── Element flags — off = not rendered ─────────────────────────────── */
 const FLAGS = {
-  pledgeList: true, // static note (no link) — "published this year"
   forward: true,
   shareLinkedin: true, // BOOST — live CG LinkedIn launch post (URLS.boostLinkedin)
   shareX: true, // BOOST — live CG X launch thread (URLS.boostX)
@@ -90,11 +90,7 @@ export default function ThankYouPage() {
               Keith Lietzke &middot; <span>Founder, Common Ground</span>
             </p>
           </div>
-          {FLAGS.pledgeList && (
-            <p className="quiet quiet-static">
-              Inaugural Declaration List to be published this year
-            </p>
-          )}
+          <SignerCount />
           <p className="optout">
             Signing isn&rsquo;t a one-way door. If Common Ground ever goes
             somewhere you can&rsquo;t support, email{" "}
@@ -124,7 +120,7 @@ export default function ThankYouPage() {
               </p>
               <p className="prefer-link">
                 Prefer a link?{" "}
-                <a href="/recognizing-common-ground/?src=forward">
+                <a href="/why-common-ground-exists/?src=forward">
                   Share the essay &rarr;
                 </a>
               </p>

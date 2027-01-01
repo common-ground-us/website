@@ -1,0 +1,38 @@
+/* First Principles pyramid for the Declaration page.
+   Static (no interactivity); the "Acting in concert" block is highlighted in
+   gold with a "Your signature is here" callout pointing to it. Light-only,
+   literal brand colors to match the rest of the site. Scoped under .cg-decl. */
+.cg-decl-fig{margin:30px 0 10px}
+.cg-decl{max-width:600px;margin:0 auto}
+.cg-decl .tier{margin-bottom:14px}
+.cg-decl .tier--mission{margin-top:40px}   /* room for the callout above the row */
+.cg-decl .lab{margin:0 0 7px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6472}
+.cg-decl .row{display:grid;gap:8px;margin:0 auto}
+.cg-decl .row1{grid-template-columns:1fr;width:64%}
+.cg-decl .row2{grid-template-columns:repeat(2,1fr);width:90%}
+.cg-decl .row3{grid-template-columns:repeat(3,1fr)}
+.cg-decl .blk{border:2px solid #1a2a4a;background:#fff;border-radius:10px;padding:12px;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cg-decl .blk .h{font-family:Mulish,Inter,sans-serif;font-weight:800;font-size:14px;line-height:1.18;color:#1a2a4a}
+.cg-decl .blk .sub{font-size:12px;line-height:1.3;color:#4a5568}
+.cg-decl .blk-top{border-color:#0F766E;background:#0F766E;align-items:center;text-align:center}
+.cg-decl .blk-top .h{color:#fff;font-size:19px}
+.cg-decl .blk-top .sub{color:rgba(255,255,255,.92)}
+.cg-decl .blk-mid{border-color:#0D9488;background:#F0FDFA}
+.cg-decl .blk-mid .h{color:#0F766E}
+/* Highlighted "Acting in concert" */
+.cg-decl .blk-hl{position:relative;border-color:#C99A28;background:#FBF3DF;box-shadow:0 0 0 3px rgba(230,188,92,.40)}
+.cg-decl .blk-hl .h{color:#6E4E0E}
+.cg-decl .callout{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;background:#e6bc5c;color:#1f2328;font-family:Mulish,Inter,sans-serif;font-weight:800;font-size:13px;padding:6px 13px;border-radius:999px;box-shadow:0 2px 7px rgba(0,0,0,.14)}
+.cg-decl .callout::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#e6bc5c}
+.cg-decl-cap{margin-top:16px;text-align:center;font-size:14px;line-height:1.5;color:#5A6472}
+.cg-decl-cap b{color:#1a2a4a;font-weight:600}
+.cg-decl-cap a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cg-decl-cap a:hover{text-decoration:none}
+@media (max-width:560px){
+  .cg-decl .row1{width:82%}
+  .cg-decl .row2{width:100%}
+  .cg-decl .blk{padding:10px;min-height:52px}
+  .cg-decl .blk .h{font-size:13px}
+  .cg-decl .blk-top .h{font-size:17px}
+  .cg-decl .callout{font-size:11.5px;padding:5px 10px}
+}

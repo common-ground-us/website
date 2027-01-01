@@ -19,7 +19,7 @@ function SupportBar({
     <div className="flex items-center gap-2 text-xs">
       <span
         className={`w-5 shrink-0 ${
-          emphasis ? "text-[#0f766e] font-semibold" : "text-[#718096]"
+          emphasis ? "text-[#0f766e] font-semibold" : "text-[#5A6472]"
         }`}
       >
         {label}
@@ -88,7 +88,7 @@ export default function PolicyCard({ policy }: { policy: Policy }) {
           <span className="text-2xl font-bold tabular-nums text-[#1a2a4a]">
             {policy.natSupport}%
           </span>
-          <span className="text-xs text-[#718096]">national support</span>
+          <span className="text-xs text-[#5A6472]">national support</span>
         </div>
       )}
 
@@ -107,7 +107,7 @@ export default function PolicyCard({ policy }: { policy: Policy }) {
 
       {/* Teaser text */}
       {teaserText && (
-        <p className="mt-3 text-xs text-[#718096] line-clamp-2 leading-relaxed">
+        <p className="mt-3 text-xs text-[#5A6472] line-clamp-2 leading-relaxed">
           {teaserText}
         </p>
       )}

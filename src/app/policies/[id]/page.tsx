@@ -85,7 +85,7 @@ export default async function PolicyPage({ params }: Props) {
       <main id="main-content" className="flex-1">
         {/* Breadcrumb */}
         <div className="bg-[#f5f6f8] border-b border-[#e2e8f0]">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 text-sm text-[#718096] flex items-center justify-between">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 text-sm text-[#5A6472] flex items-center justify-between">
             <BackButton />
             <nav aria-label="Breadcrumb">
               <ol className="flex items-center gap-2 list-none m-0 p-0">
@@ -215,7 +215,7 @@ export default async function PolicyPage({ params }: Props) {
                   )}
                 </div>
                 {policy.proscons.sourcePdf && (
-                  <p className="mt-3 text-xs text-[#718096]">
+                  <p className="mt-3 text-xs text-[#5A6472]">
                     Source document: {policy.proscons.sourcePdf}
                   </p>
                 )}
@@ -228,7 +228,7 @@ export default async function PolicyPage({ params }: Props) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e2e8f0] text-left text-xs text-[#718096] uppercase tracking-wide">
+                      <tr className="border-b border-[#e2e8f0] text-left text-xs text-[#5A6472] uppercase tracking-wide">
                         <th className="py-2 pr-3 font-medium">Type</th>
                         <th className="py-2 pr-3 font-medium">Organization</th>
                         <th className="py-2 pr-3 font-medium">Date</th>
@@ -244,12 +244,12 @@ export default async function PolicyPage({ params }: Props) {
                         <tr key={i} className="border-b border-[#f1f5f9] hover:bg-[#f8fafc]">
                           <td className="py-2.5 pr-3 text-[#4a5568] whitespace-nowrap">{s.surveyType}</td>
                           <td className="py-2.5 pr-3 text-[#1a2a4a] font-medium">{s.org}</td>
-                          <td className="py-2.5 pr-3 text-[#718096] whitespace-nowrap">{s.date}</td>
+                          <td className="py-2.5 pr-3 text-[#5A6472] whitespace-nowrap">{s.date}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums font-medium">{s.natPercent != null ? `${s.natPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#b94a48]">{s.repPercent != null ? `${s.repPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#3c5fa8]">{s.demPercent != null ? `${s.demPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#718096]">{s.gap != null ? `${s.gap}%` : "–"}</td>
-                          <td className="py-2.5 text-[#718096] capitalize">{s.metric}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#5A6472]">{s.gap != null ? `${s.gap}%` : "–"}</td>
+                          <td className="py-2.5 text-[#5A6472] capitalize">{s.metric}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -260,18 +260,18 @@ export default async function PolicyPage({ params }: Props) {
                   {policy.surveys.map((s, i) => (
                     (s.questionText || (s.options && s.options.length > 0)) && (
                       <div key={i} className="bg-[#f8fafc] rounded-lg p-3 border border-[#e2e8f0]">
-                        <p className="text-xs font-medium text-[#718096] mb-1">{s.org} — {s.date}</p>
+                        <p className="text-xs font-medium text-[#5A6472] mb-1">{s.org} — {s.date}</p>
                         {s.questionText && (
                           <p className="text-sm text-[#1a2a4a] leading-relaxed">{s.questionText}</p>
                         )}
                         {s.options && s.options.length > 0 && (
                           <div className="mt-3 border-t border-[#e2e8f0] pt-3">
-                            <p className="text-xs font-medium text-[#718096] mb-2">
+                            <p className="text-xs font-medium text-[#5A6472] mb-2">
                               Full spectrum (respondents chose the one option they favor most):
                             </p>
                             <table className="w-full text-xs border-collapse">
                               <thead>
-                                <tr className="text-left text-[#718096]">
+                                <tr className="text-left text-[#5A6472]">
                                   <th className="py-1 pr-3 font-medium">Option</th>
                                   <th className="py-1 pr-2 font-medium text-right">Nat</th>
                                   <th className="py-1 pr-2 font-medium text-right">Rep</th>
@@ -313,7 +313,7 @@ export default async function PolicyPage({ params }: Props) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e2e8f0] text-left text-xs text-[#718096] uppercase tracking-wide">
+                      <tr className="border-b border-[#e2e8f0] text-left text-xs text-[#5A6472] uppercase tracking-wide">
                         <th className="py-2 pr-3 font-medium">Poll Organization</th>
                         <th className="py-2 pr-3 font-medium">Date</th>
                         <th className="py-2 pr-2 font-medium text-right">Nat</th>
@@ -327,12 +327,12 @@ export default async function PolicyPage({ params }: Props) {
                       {policy.externalPolls.map((ep, i) => (
                         <tr key={i} className="border-b border-[#f1f5f9] hover:bg-[#f8fafc]">
                           <td className="py-2.5 pr-3 text-[#1a2a4a] font-medium">{ep.pollOrg}</td>
-                          <td className="py-2.5 pr-3 text-[#718096] whitespace-nowrap">{ep.date}</td>
+                          <td className="py-2.5 pr-3 text-[#5A6472] whitespace-nowrap">{ep.date}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums font-medium">{ep.natPercent != null ? `${ep.natPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#b94a48]">{ep.repPercent != null ? `${ep.repPercent}%` : "–"}</td>
                           <td className="py-2.5 pr-2 text-right tabular-nums text-[#3c5fa8]">{ep.demPercent != null ? `${ep.demPercent}%` : "–"}</td>
-                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#718096]">{ep.gap != null ? `${ep.gap}%` : "–"}</td>
-                          <td className="py-2.5 text-[#718096] capitalize">{ep.metric}</td>
+                          <td className="py-2.5 pr-2 text-right tabular-nums text-[#5A6472]">{ep.gap != null ? `${ep.gap}%` : "–"}</td>
+                          <td className="py-2.5 text-[#5A6472] capitalize">{ep.metric}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -343,7 +343,7 @@ export default async function PolicyPage({ params }: Props) {
                   {policy.externalPolls.map((ep, i) => (
                     ep.question && (
                       <div key={i} className="bg-[#f8fafc] rounded-lg p-3 border border-[#e2e8f0]">
-                        <p className="text-xs font-medium text-[#718096] mb-1">{ep.pollOrg} — {ep.date}</p>
+                        <p className="text-xs font-medium text-[#5A6472] mb-1">{ep.pollOrg} — {ep.date}</p>
                         <p className="text-sm text-[#1a2a4a] leading-relaxed">{ep.question}</p>
                       </div>
                     )
@@ -358,7 +358,7 @@ export default async function PolicyPage({ params }: Props) {
                 <ul className="space-y-2">
                   {policy.legislation.map((leg, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                      <svg className="w-4 h-4 text-[#718096] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                      <svg className="w-4 h-4 text-[#5A6472] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                       <span className="text-[#1a2a4a]">{leg.billOrSource}</span>
                     </li>
                   ))}
@@ -386,7 +386,7 @@ export default async function PolicyPage({ params }: Props) {
                       {rp.policyTitle}
                     </p>
                     {rp.natSupport !== null && (
-                      <p className="text-xs text-[#718096] mt-2 tabular-nums">
+                      <p className="text-xs text-[#5A6472] mt-2 tabular-nums">
                         {rp.natSupport}% national support
                       </p>
                     )}

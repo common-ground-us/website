@@ -15,6 +15,16 @@ import {
 
 const esc = (s: string) => s.replace(/"/g, "&quot;");
 
+// Stable anchor slug from a plank name, so every #plank-<slug> link — the home
+// hero's "See the evidence", the essay stat tiles, and the Snapshot jump-nav —
+// resolves to the same <section>.
+export const plankSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 const tierPillHTML = (tr: string) =>
   `<span class="${tierPillClass[tr]}">${tierLabel[tr]}</span>`;
 
@@ -142,13 +152,7 @@ export function plankHTML(pk: Plank): string {
   });
   t += `</tbody></table>`;
 
-  // Stable anchor slug from the plank name, so the home-page hero's
-  // "See the evidence →" can deep-link straight to a plank (e.g. #plank-gun-safety).
-  const slug = pk.name
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  const slug = plankSlug(pk.name);
   const style = `--accent:var(--${pk.color});--tint:var(--${pk.color}-tint);scroll-margin-top:16px`;
   return `<section id="plank-${slug}" class="plank" style="${style}">${h}${c}${a}${t}</section>`;
 }
@@ -158,7 +162,7 @@ export function planksHTML(): string {
 }
 
 export function footHTML(): string {
-  return `<b>Three tiers.</b> <b style="color:var(--good-ink)">In Platform</b> = more than two-thirds in both parties (the floor the Platform sets), or enacted with bipartisan votes in both chambers. <b style="color:var(--maj-ink)">Bipartisan majority</b> = over half in both but under two-thirds — Congress could add on top of the floor, not on the Platform. <b>Excluded</b> = not on the Platform — either a partisan wedge (a party under 50% or opposed) or a supermajority item deliberately set aside on principle or workability. <b>Note.</b> Where a row reads "Not yet assessed," the row and its columns already exist — only the legislative-status cell is still empty, waiting to be filled in per policy. Bills marked <b>*</b> are from the Program for Public Consultation study-era Congress; verify the current-Congress vehicle before scoring. Program for Public Consultation data: campaign finance 2018, foreign funding 2021, lobbying 2022, healthcare/immigration 2024, national survey February 2026. <b>Currency check:</b> where an item predates 2026, confirm against the latest <b>PPC national survey (February 2026)</b> figures before publishing. Supreme Court ethics figure uses Program for Public Consultation’s <b>same-rules-as-other-judges</b> wording (87% R · 86% D); a broader “ethics code” frame polls lower.`;
+  return `<b>Three tiers.</b> <b style="color:var(--good-ink)">In Platform</b> = more than two-thirds in both parties (the floor the Platform sets), or enacted with bipartisan votes in both chambers. <b style="color:var(--maj-ink)">Bipartisan majority</b> = over half in both but under two-thirds — Congress could add on top of the floor, not on the Platform. <b>Excluded</b> = not on the Platform — either a partisan wedge (a party under 50% or opposed) or a supermajority item deliberately set aside on principle or workability. <b>Note.</b> Where a row reads "Not yet assessed," the row and its columns already exist — only the legislative-status cell is still empty, waiting to be filled in per policy. Bills marked <b>*</b> are from the Program for Public Consultation study-era Congress. Program for Public Consultation data: campaign finance 2018, foreign funding 2021, lobbying 2022, healthcare/immigration 2024, national survey February 2026. <b>Data vintage:</b> where an item predates 2026, the <b>PPC national survey (February 2026)</b> is the most current benchmark. Supreme Court ethics figure uses Program for Public Consultation’s <b>same-rules-as-other-judges</b> wording (87% R · 86% D); a broader “ethics code” frame polls lower.`;
 }
 
 export function snapshotHTML(): string {
@@ -170,9 +174,11 @@ export function snapshotHTML(): string {
       .filter((r) => tierOf(r) === "platform");
     if (!rows.length) return;
     nplat += rows.length;
-    sh += `<div class="snapplank" style="--accent:var(--${pk.color})"><div class="snapname">${pk.name}${
+    sh += `<div class="snapplank" style="--accent:var(--${pk.color})"><div class="snapname" data-jump="plank-${plankSlug(
+      pk.name,
+    )}" role="link" tabindex="0" aria-label="Go to ${esc(pk.name)} on the Platform">${pk.name}${
       pk.sketch ? ' <span class="snapsketch">sketch</span>' : ""
-    }<span class="snapcnt">${rows.length}</span></div>`;
+    }<span class="snapcnt">${rows.length}</span><span class="snapjump" aria-hidden="true">→</span></div>`;
     rows.forEach((x) => {
       const o = x.s != null ? x.s + "%" : "—";
       const rr = x.r != null ? x.r : "—";

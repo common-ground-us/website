@@ -28,7 +28,7 @@ export default function Collapsible({
       >
         <span>{title}</span>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 text-[#718096] transition-transform duration-200 ${
+          className={`w-4 h-4 shrink-0 text-[#5A6472] transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
         />

@@ -22,13 +22,16 @@
 /stand-up      /get-involved/  301
 /stand-up/     /get-involved/  301
 
-# --- Essay renamed -> Recognizing Common Ground ---
-# Two prior paths exist in the wild: /finding- (original, in distributed emails)
-# and /revealing- (briefly live). 301 both straight to the new URL (no chaining).
-/finding-common-ground     /recognizing-common-ground/  301
-/finding-common-ground/    /recognizing-common-ground/  301
-/revealing-common-ground   /recognizing-common-ground/  301
-/revealing-common-ground/  /recognizing-common-ground/  301
+# --- Essay at /why-common-ground-exists/ (renamed from the essay title) ---
+# Prior paths exist in the wild: /recognizing- (previous URL), /finding- (original,
+# in distributed emails) and /revealing- (briefly live). 301 all straight to the
+# new URL, no chaining.
+/recognizing-common-ground   /why-common-ground-exists/  301
+/recognizing-common-ground/  /why-common-ground-exists/  301
+/finding-common-ground     /why-common-ground-exists/  301
+/finding-common-ground/    /why-common-ground-exists/  301
+/revealing-common-ground   /why-common-ground-exists/  301
+/revealing-common-ground/  /why-common-ground-exists/  301
 
 # --- Social profile-bio short links (Link Tracking Guide: social_fall2026 / profile_bio) ---
 # One per CG account; 301 to home with the bio UTM tags stamped automatically.
@@ -59,27 +62,27 @@
 # Rick Solomon  (RickS / ricks)
 /RickS/home   https://www.common-ground.us/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /RickS/sign   https://www.common-ground.us/get-involved/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/RickS        https://www.common-ground.us/recognizing-common-ground/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/RickS        https://www.common-ground.us/why-common-ground-exists/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 /ricks/home   https://www.common-ground.us/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /ricks/sign   https://www.common-ground.us/get-involved/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/ricks        https://www.common-ground.us/recognizing-common-ground/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/ricks        https://www.common-ground.us/why-common-ground-exists/?utm_source=ricks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 
 # Mark Sorensen  (MarkS / marks)
 /MarkS/home   https://www.common-ground.us/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /MarkS/sign   https://www.common-ground.us/get-involved/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/MarkS        https://www.common-ground.us/recognizing-common-ground/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/MarkS        https://www.common-ground.us/why-common-ground-exists/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 /marks/home   https://www.common-ground.us/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /marks/sign   https://www.common-ground.us/get-involved/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/marks        https://www.common-ground.us/recognizing-common-ground/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/marks        https://www.common-ground.us/why-common-ground-exists/?utm_source=marks&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 # Mark Sorensen's earlier LONG link used utm_source=mark_sorensen — group it with 'marks' in reports.
 
 # Chris Mays  (ChrisM / chrism)
 /ChrisM/home   https://www.common-ground.us/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /ChrisM/sign   https://www.common-ground.us/get-involved/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/ChrisM        https://www.common-ground.us/recognizing-common-ground/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/ChrisM        https://www.common-ground.us/why-common-ground-exists/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 /chrism/home   https://www.common-ground.us/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=home   301
 /chrism/sign   https://www.common-ground.us/get-involved/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=sign   301
-/chrism        https://www.common-ground.us/recognizing-common-ground/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
+/chrism        https://www.common-ground.us/why-common-ground-exists/?utm_source=chrism&utm_medium=messenger&utm_campaign=messengers&utm_content=essay   301
 
 # NOTE: the old Netlify SPA catch-all (/* -> /index.html 200) is intentionally
 # dropped. This is a static export with a real HTML file per route, so the

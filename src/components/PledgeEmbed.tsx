@@ -165,7 +165,7 @@ export default function PledgeEmbed() {
           marginTop: 12,
           fontSize: 13,
           lineHeight: 1.5,
-          color: "#718096",
+          color: "#5A6472",
         }}
       >
         After you submit, you&apos;ll be taken to your next steps automatically.

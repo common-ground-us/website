@@ -104,6 +104,12 @@
 .cg-platform .snapplank{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 12px;padding-left:9px;border-left:3px solid var(--accent)}
 .cg-platform .snapname{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin-bottom:3px;display:flex;align-items:center;gap:7px}
 .cg-platform .snapcnt{font-family:Georgia,serif;font-size:11px;color:var(--muted);font-weight:400}
+/* Snapshot heading is a jump link into Presentation (table-of-contents nav) */
+.cg-platform .snapname{cursor:pointer}
+.cg-platform .snapjump{margin-left:auto;color:var(--accent);opacity:.5;font-weight:700;transition:opacity .12s}
+.cg-platform .snapname:hover .snapjump,.cg-platform .snapname:focus-visible .snapjump{opacity:1}
+.cg-platform .snapname:hover{text-decoration:underline;text-underline-offset:2px}
+.cg-platform .snapname:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .cg-platform .snapsketch{font-size:8px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:1px 5px;letter-spacing:.06em;text-transform:uppercase}
 .cg-platform .snaprow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:11px;line-height:1.5;padding:.5px 0;border-bottom:1px dotted var(--grid)}
 .cg-platform .snappol{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
@@ -169,6 +175,59 @@
 @media(max-width:800px){
 .cg-platform .hidesm{display:none}
 .cg-platform .dimrow.three, .cg-platform .dimrow.grid3{grid-template-columns:1fr}
+}
+
+/* ─── Phone (≤640px): reflow each policy row from a table row into a stacked
+   card. Nearly all ad traffic is on phones, and a multi-column table can't fit
+   — the Policy Status column was running off-screen. On phones the table becomes
+   a list of cards: policy name, then R/D and the tier pill, then the status on
+   its own full-width line that wraps instead of clipping. Desktop is unchanged. */
+.cg-platform .seg-smhint{display:none;font-size:10px;letter-spacing:.02em;color:var(--muted)}
+
+@media(max-width:640px){
+  .cg-platform table, .cg-platform tbody{display:block;width:100%}
+  .cg-platform thead{display:none}
+
+  /* dimension subheads + empty notes become full-width bands */
+  .cg-platform tr.subhead{display:block;background:var(--tint)}
+  .cg-platform tr.subhead td{display:block;padding:8px 14px}
+  .cg-platform tr.emptydim{display:block}
+  .cg-platform tr.emptydim td{display:block;padding:9px 14px}
+
+  /* policy rows → cards */
+  .cg-platform tbody tr:not(.subhead):not(.emptydim){
+    display:grid;
+    grid-template-columns:max-content 1fr;
+    grid-template-areas:"pol pol" "rd tier" "status status";
+    column-gap:12px;row-gap:7px;
+    padding:13px 14px;border-bottom:1px solid var(--grid);align-items:center;
+  }
+  .cg-platform tbody tr:not(.subhead):not(.emptydim)>td{display:block;border:none;padding:0}
+  .cg-platform tbody tr:not(.subhead):not(.emptydim)>td:nth-child(1){grid-area:pol;padding-left:0}
+  .cg-platform tbody tr:not(.subhead):not(.emptydim)>td:nth-child(3){grid-area:rd}
+  .cg-platform tbody tr:not(.subhead):not(.emptydim)>td:nth-child(5){grid-area:tier;justify-self:start}
+  .cg-platform tbody tr:not(.subhead):not(.emptydim)>td:nth-child(7){grid-area:status}
+  .cg-platform .pol{font-size:15px}
+  .cg-platform .status{font-size:13px}
+
+  /* win / borderline accents move from the per-cell gradient to a card edge */
+  .cg-platform tr.win-row{background:var(--good-tint);border-left:3px solid var(--good)}
+  .cg-platform tr.win-row td{background:none}
+  .cg-platform tr.bord-row{border-left:3px solid var(--warn)}
+  .cg-platform tr.win-row .cellpol, .cg-platform tr.bord-row .cellpol{box-shadow:none}
+
+  /* plank header: let the italic tag + count drop below the name instead of
+     overflowing to the right */
+  .cg-platform .plankhead{flex-wrap:wrap;gap:3px 10px;padding:16px 16px 12px}
+  .cg-platform .plankhead h2{font-size:21px}
+  .cg-platform .plankhead .tag{flex-basis:100%;order:4}
+
+  /* Analysis is a desktop detail view — too much to read on a phone with no way
+     to orient — so disable the segment here and label it. Mobile opens in
+     Snapshot (set in the client), with Presentation for the story. */
+  .cg-platform .seg-btn[data-seg="ana"]{opacity:.5;pointer-events:none}
+  .cg-platform .seg-btn[data-seg="ana"] .seg-desc{display:none}
+  .cg-platform .seg-btn[data-seg="ana"] .seg-smhint{display:block}
 }
 
 

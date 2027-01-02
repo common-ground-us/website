@@ -81,16 +81,31 @@ export default function EssayClose() {
     };
     window.addEventListener("resize", onResize);
 
+    // Add `is-in` only after a painted frame in the start state, so the
+    // transition actually runs even when the section is already in view at
+    // mount (e.g. a reload scrolled to the bottom). Double rAF guarantees the
+    // browser paints `cg-close--anim`'s opacity:0 / dashoffset state first.
+    const play = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => root.classList.add("is-in")),
+      );
+
+    // threshold:0 fires as soon as any part is visible, which works no matter
+    // how tall the section is (0.45 never triggered on sections taller than
+    // ~2x the viewport) and fires even when the close is already on screen at
+    // load (a reload scrolled to the bottom). Plays once, then stops listening
+    // — no reset path, so a transient "not intersecting" tick during load
+    // settling can't interrupt the animation mid-play.
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            root.classList.add("is-in");
             io.unobserve(root);
+            play();
           }
         });
       },
-      { threshold: 0.45 },
+      { threshold: 0 },
     );
     io.observe(root);
 

@@ -7,6 +7,19 @@ export const metadata = {
   title: "A Message from the Founder",
   description: "Why I started Common Ground — from Keith Lietzke, founder.",
   alternates: { canonical: "/about/founder/" },
+  openGraph: {
+    type: "article",
+    title: "A Message from the Founder",
+    description: "Why I started Common Ground — from Keith Lietzke, founder.",
+    url: "/about/founder/",
+    images: [{ url: "/og-image.png", width: 1200, height: 627 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "A Message from the Founder",
+    description: "Why I started Common Ground — from Keith Lietzke, founder.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function FounderPage() {
@@ -36,7 +49,7 @@ export default function FounderPage() {
             {/* Section 1 — Who I Am (and Where I Stand) */}
             <p>
               I am seventy-five years old. I have spent a lifetime following this
-              country&apos;s politics — voting in every election, staying
+              country&apos;s politics — voting in every national election, staying
               informed, occasionally fired up about a particular issue. By most
               measures, I am an engaged citizen.
             </p>
@@ -119,7 +132,7 @@ export default function FounderPage() {
               href="/get-involved/"
               className="inline-flex items-center justify-center px-6 py-3 bg-[#1a2a4a] text-white font-semibold rounded-lg hover:bg-[#2a3f6e] transition-colors"
             >
-              Stand to be counted
+              Stand up and be counted
             </Link>
           </div>
 

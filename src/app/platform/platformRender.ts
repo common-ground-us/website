@@ -166,7 +166,7 @@ export function footHTML(): string {
 }
 
 export function snapshotHTML(): string {
-  let sh = `<div class="snaphead"><h1>The Common Ground Platform — Snapshot</h1><p>Every policy with more than two-thirds support in <b>both</b> parties. Overall · R · D.</p></div><div class="snapcols">`;
+  let sh = `<div class="snaphead"><h1>The Common Ground Platform — Snapshot</h1><p>Every policy on the Platform. Overall · R · D.</p></div><div class="snapcols">`;
   let nplat = 0;
   planks.forEach((pk) => {
     const rows = pk.subs

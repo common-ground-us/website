@@ -4,11 +4,26 @@ import Footer from "@/components/Footer";
 import EssayClose from "./EssayClose";
 import "./essay.css";
 
+const OG_DESC =
+  "Americans agree on far more than we're told — 88 federal policies have more than two-thirds support from both parties. Why government doesn't act on it, and what Common Ground does about it.";
+
 export const metadata: Metadata = {
   title: { absolute: "Why Common Ground exists | Common Ground" },
-  description:
-    "Americans agree on far more than we're told — 88 federal policies have more than two-thirds support from both parties. Why government doesn't act on it, and what Common Ground does about it.",
+  description: OG_DESC,
   alternates: { canonical: "/why-common-ground-exists/" },
+  openGraph: {
+    type: "article",
+    title: "Why Common Ground exists",
+    description: OG_DESC,
+    url: "/why-common-ground-exists/",
+    images: [{ url: "/og-image.png", width: 1200, height: 627 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Why Common Ground exists",
+    description: OG_DESC,
+    images: ["/og-image.png"],
+  },
 };
 
 /* Footnote superscript → the Notes list at the end. */
@@ -41,7 +56,6 @@ export default function WhyCommonGroundExistsPage() {
       <main id="main-content" className="flex-1 cg-essay">
         <article className="wrap">
           <h1>Why Common Ground exists</h1>
-          <p className="subtitle">Recognizing Common Ground</p>
 
           <div className="tldr">
             <b>In brief:</b> Americans agree on far more than we&rsquo;re told: 88 federal
@@ -163,7 +177,9 @@ export default function WhyCommonGroundExistsPage() {
                   <span className="cg-stat__lab">shorter life expectancy</span>
                 </div>
               </div>
-              <p className="cg-stat__src">Peterson&ndash;KFF Health System Tracker</p>
+              <p className="cg-stat__src">
+                Peterson&ndash;KFF Health System Tracker<Fn n={11} />
+              </p>
               <a className="cg-stat__cta" href="/platform/#plank-healthcare">
                 What Americans agree on {ARROW}
               </a>
@@ -182,7 +198,7 @@ export default function WhyCommonGroundExistsPage() {
               </div>
               <p className="cg-stat__src">
                 Reported campaign spending. OpenSecrets, UF Election Lab, UK Electoral
-                Commission, Elections Canada, CNCCFP; Common Ground calculation
+                Commission, Elections Canada, CNCCFP; Common Ground calculation<Fn n={12} />
               </p>
               <a className="cg-stat__cta" href="/platform/#plank-money-in-politics">
                 What Americans agree on {ARROW}
@@ -200,17 +216,18 @@ export default function WhyCommonGroundExistsPage() {
                   <span className="cg-stat__lab">in peer countries</span>
                 </div>
               </div>
-              <p className="cg-stat__src">OECD</p>
+              <p className="cg-stat__src">OECD<Fn n={13} /></p>
               <a className="cg-stat__cta" href="/platform/#plank-opportunity-and-self-reliance">
                 What Americans agree on {ARROW}
               </a>
             </article>
           </div>
-          <p>
+          {/* Same three facts in prose — hidden visually (the tiles show them); kept for
+              screen readers and for the forwarded email. Footnotes 11–13 live on the tiles. */}
+          <p className="sr-only">
             Health care: 2&times; the cost per person; 3.7 years shorter life expectancy.
-            <Fn n={11} /> Elections: about $60 per voter in the US; under $4 in Britain,
-            France and Canada.<Fn n={12} /> Old age: 1 in 5 older Americans in poverty; 1 in
-            7 in peer countries.<Fn n={13} />
+            Elections: about $60 per voter in the US; under $4 in Britain, France and Canada.
+            Old age: 1 in 5 older Americans in poverty; 1 in 7 in peer countries.
           </p>
           <p>
             It doesn&rsquo;t have to be this way. For each of these, there are concrete steps
@@ -270,7 +287,7 @@ export default function WhyCommonGroundExistsPage() {
             >
               <img
                 src="/images/essay/pyramid-numbers.png"
-                alt="A three-tier diagram read from the bottom up. What we find: common ground exists — 88 federal policies have more than two-thirds support from both parties; it isn't delivered — the average citizen's independent influence on federal policy is about zero; competing agendas — 24 registered lobbyists for every member of Congress. Our mission: the Platform, our best understanding of the will of the people, the standard; and acting in concert, organizing around it, counted and public, the force. The goal: a government aligned with the will of the people."
+                alt="A three-tier diagram read from the bottom up. What we find: common ground exists — 88 federal policies have more than two-thirds support from both parties; it isn't delivered — the average citizen's independent influence on federal policy is about zero; competing agendas — 24 registered lobbyists for every member of Congress. Our mission: the Platform, our best understanding of the will of the people, the standard; and acting in concert, organizing around our shared priorities, counted and public, the force. Our goal: a government aligned with the will of the people."
               />
             </a>
             <figcaption className="cg-fig__cap">
@@ -287,7 +304,7 @@ export default function WhyCommonGroundExistsPage() {
           <div className="cg-pyr-wrap">
             <div className="cg-pyr">
               <div className="cg-pyr__tier">
-                <p className="cg-pyr__label">The goal</p>
+                <p className="cg-pyr__label">Our goal</p>
                 <div className="cg-pyr__row cg-pyr__row--1">
                   <input className="cg-pyr__in" type="checkbox" id="cgp-g1" />
                   <label className="cg-pyr__blk cg-pyr__blk--top" htmlFor="cgp-g1">
@@ -314,7 +331,7 @@ export default function WhyCommonGroundExistsPage() {
                     will of the people.
                   </div>
                   <div className="cg-pyr__panel cg-pyr__panel--2">
-                    <b>Acting in concert &mdash; the force.</b> Organizing around it, counted
+                    <b>Acting in concert &mdash; the force.</b> Organizing around our shared priorities, counted
                     and public.
                   </div>
                 </div>

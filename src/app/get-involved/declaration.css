@@ -13,7 +13,7 @@
 .cg-decl .row3{grid-template-columns:repeat(3,1fr)}
 .cg-decl .blk{border:2px solid #1a2a4a;background:#fff;border-radius:10px;padding:12px;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .cg-decl .blk .h{font-family:Mulish,Inter,sans-serif;font-weight:800;font-size:14px;line-height:1.18;color:#1a2a4a}
-.cg-decl .blk .sub{font-size:12px;line-height:1.3;color:#4a5568}
+.cg-decl .blk .sub{font-size:11.5px;line-height:1.28;font-weight:400;color:#5A6472;margin-top:2px}
 .cg-decl .blk-top{border-color:#0F766E;background:#0F766E;align-items:center;text-align:center}
 .cg-decl .blk-top .h{color:#fff;font-size:19px}
 .cg-decl .blk-top .sub{color:rgba(255,255,255,.92)}
@@ -31,8 +31,10 @@
 @media (max-width:560px){
   .cg-decl .row1{width:82%}
   .cg-decl .row2{width:100%}
-  .cg-decl .blk{padding:10px;min-height:52px}
+  .cg-decl .blk{padding:9px;min-height:52px}
   .cg-decl .blk .h{font-size:13px}
+  .cg-decl .blk .sub{font-size:10px;line-height:1.22}
+  .cg-decl .row3{gap:6px}
   .cg-decl .blk-top .h{font-size:17px}
   .cg-decl .callout{font-size:11.5px;padding:5px 10px}
 }

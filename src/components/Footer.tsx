@@ -1,5 +1,22 @@
 import Link from "next/link";
 
+const NAV = [
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/contact/", label: "Contact" },
+  { href: "/governance/", label: "Governance" },
+  { href: "/research/", label: "Research" },
+  { href: "/roadmap/", label: "Roadmap" },
+  { href: "/governance/platform-rationale/", label: "Platform Rationale" },
+  { href: "/about/founder/", label: "Founder's Message" },
+];
+
+const SOCIAL = [
+  { href: "https://www.linkedin.com/company/common-ground-us", label: "LinkedIn" },
+  { href: "https://x.com/Common1GroundUS", label: "X" },
+  { href: "https://reddit.com/user/CommonGroundUS", label: "Reddit" },
+  { href: "https://thecivicheart.substack.com", label: "Substack" },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -13,7 +30,20 @@ export default function Footer() {
           Self-funded — no donations, no advertising, no party affiliation.
         </p>
 
-        {/* Social links to be added here pending intern read-out. */}
+        <ul className="flex flex-wrap justify-center sm:justify-start gap-4 list-none m-0 p-0 text-sm">
+          {SOCIAL.map(({ href, label }) => (
+            <li key={href}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors focus-visible:outline-white"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <p className="text-center sm:text-left">
@@ -21,31 +51,17 @@ export default function Footer() {
             <span className="text-white font-medium">Common Ground</span>
           </p>
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap justify-center gap-4 list-none m-0 p-0">
-              <li>
-                <Link
-                  href="/privacy/"
-                  className="hover:text-white transition-colors focus-visible:outline-white"
-                >
-                  Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact/"
-                  className="hover:text-white transition-colors focus-visible:outline-white"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about/"
-                  className="hover:text-white transition-colors focus-visible:outline-white"
-                >
-                  About
-                </Link>
-              </li>
+            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 list-none m-0 p-0">
+              {NAV.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="hover:text-white transition-colors focus-visible:outline-white"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>

@@ -7,6 +7,16 @@ export const metadata: Metadata = {
   title: "How is our government doing?",
   description:
     "Nine charts, one per plank, measuring how the United States is performing — each with its source. Open any chart, or jump to the plank that addresses it.",
+  alternates: { canonical: "/platform/gallery/" },
+  openGraph: {
+    type: "website",
+    title: "How is our government doing?",
+    description:
+      "Nine charts, one per plank, measuring how the US performs against peer democracies — each with its source.",
+    url: "/platform/gallery/",
+    images: [{ url: "/og-image.png", width: 1200, height: 627 }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
 };
 
 export default function GalleryPage() {

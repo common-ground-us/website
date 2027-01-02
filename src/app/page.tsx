@@ -419,7 +419,7 @@ function HomeHero() {
     <section className="bg-[#1a2a4a] text-white">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-6 sm:pt-4 sm:pb-6">
         <HeroCarousel set={visitorSet} />
-        <div className="mt-4 flex flex-col sm:flex-row gap-3">
+        <div className="mt-4 flex flex-col sm:flex-row gap-3 max-w-[860px] mx-auto">
           <Link
             href={essay.href}
             onClick={() => track("home_cta", { cta: "essay", set: visitorSet })}
@@ -504,7 +504,7 @@ function PlatformBand() {
         </ul>
 
         <p className="hidden sm:block text-[11.5px] text-[#5A6472] mt-3">
-          Policy support: PPC national survey, February 2026.
+          Policy support: Program for Public Consultation (2026) and others; sources on each plank.
         </p>
 
         <div className="mt-6 flex justify-center">

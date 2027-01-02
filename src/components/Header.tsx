@@ -12,16 +12,12 @@ const ESSAY_LINK = {
   label: "Why Common Ground exists",
 };
 
-// Desktop top row: the section links (essay lives on the 2nd row).
+// Desktop top row: the core section links (essay lives on the 2nd row).
+// Roadmap, Research, Governance, Founder's Message and Contact live in the footer.
 const NAV_LINKS = [
   { href: "/platform/", label: "Platform" },
   { href: "/#lookup", label: "Policy Search" },
   { href: "/about/", label: "About" },
-  { href: "/roadmap/", label: "Roadmap" },
-  { href: "/research/", label: "Research" },
-  { href: "/governance/", label: "Governance" },
-  { href: "/contact/", label: "Contact" },
-  { href: "/about/founder/", label: "Founder's Message" },
 ];
 
 // Mobile stacked menu: essay sits directly after Platform.
@@ -30,11 +26,6 @@ const MOBILE_LINKS = [
   ESSAY_LINK,
   { href: "/#lookup", label: "Policy Search" },
   { href: "/about/", label: "About" },
-  { href: "/roadmap/", label: "Roadmap" },
-  { href: "/research/", label: "Research" },
-  { href: "/governance/", label: "Governance" },
-  { href: "/contact/", label: "Contact" },
-  { href: "/about/founder/", label: "Founder's Message" },
 ];
 
 export default function Header() {

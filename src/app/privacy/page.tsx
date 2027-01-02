@@ -7,6 +7,19 @@ export const metadata = {
   description:
     "Common Ground's privacy policy — what we collect, how it's used, what's public, and your choices.",
   alternates: { canonical: "/privacy/" },
+  openGraph: {
+    type: "website",
+    title: "Privacy Policy — Common Ground",
+    description: "What we collect, how it's used, what's public, and your choices.",
+    url: "/privacy/",
+    images: [{ url: "/og-image.png", width: 1200, height: 627 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy — Common Ground",
+    description: "What we collect, how it's used, what's public, and your choices.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function PrivacyPage() {

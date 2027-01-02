@@ -42,7 +42,10 @@
 .cg-essay sup.fn a:hover{text-decoration:underline}
 .cg-essay .notes{margin-top:40px;padding-top:20px;border-top:1px solid var(--border)}
 .cg-essay .notes h2{font-size:20px;margin:0 0 12px}
-.cg-essay .notes ol{margin:0;padding-left:22px}
+.cg-essay .notes ol{margin:0;padding-left:26px;list-style:decimal}
+.cg-essay .notes li::marker{color:var(--muted);font-size:12px}
+/* screen-reader-only (the stat-tile prose duplicate, kept for SR + forwarded email) */
+.cg-essay .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .cg-essay .notes li{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0 0 9px;scroll-margin-top:84px}
 .cg-essay .notes li a{color:var(--agree-ink)}
 .cg-essay .notes .back{margin-left:5px;text-decoration:none}

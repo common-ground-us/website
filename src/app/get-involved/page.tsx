@@ -3,6 +3,21 @@ import Footer from "@/components/Footer";
 import PledgeEmbed from "@/components/PledgeEmbed";
 import "./declaration.css";
 
+/* Footnote superscript → the numbered notes at the foot of the page. */
+function Fn({ n }: { n: number }) {
+  return (
+    <sup className="text-[0.66em] font-semibold leading-none align-super">
+      <a
+        id={`ref-${n}`}
+        href={`#note-${n}`}
+        className="text-[#0f766e] no-underline hover:underline px-px"
+      >
+        {n}
+      </a>
+    </sup>
+  );
+}
+
 export const metadata = {
   title: { absolute: "The Declaration: A Citizens' Agenda | Common Ground" },
   description:
@@ -40,7 +55,7 @@ export default function GetInvolvedPage() {
           {/* ── First Principles pyramid (highlight + callout; links to the essay) ── */}
           <figure className="cg-decl-fig cg-decl">
             <div className="tier">
-              <p className="lab">The goal</p>
+              <p className="lab">Our goal</p>
               <div className="row row1">
                 <div className="blk blk-top">
                   <span className="h">Alignment</span>
@@ -53,19 +68,21 @@ export default function GetInvolvedPage() {
               <div className="row row2">
                 <div className="blk blk-mid">
                   <span className="h">The Platform</span>
+                  <span className="sub">Our best understanding of the will of the people.</span>
                 </div>
                 <div className="blk blk-mid blk-hl">
                   <span className="callout">Your signature is here</span>
                   <span className="h">Acting in concert</span>
+                  <span className="sub">Organizing around our shared priorities, counted and public.</span>
                 </div>
               </div>
             </div>
             <div className="tier">
               <p className="lab">What we find</p>
               <div className="row row3">
-                <div className="blk"><span className="h">Common ground is real</span></div>
-                <div className="blk"><span className="h">It isn&rsquo;t delivered</span></div>
-                <div className="blk"><span className="h">Competing agendas</span></div>
+                <div className="blk"><span className="h">Common ground exists</span><span className="sub">88 policies, two-thirds of both parties</span></div>
+                <div className="blk"><span className="h">It isn&rsquo;t delivered</span><span className="sub">Citizens&rsquo; influence: near zero</span></div>
+                <div className="blk"><span className="h">Competing agendas</span><span className="sub">24 lobbyists for every member of Congress</span></div>
               </div>
             </div>
             <figcaption className="cg-decl-cap">
@@ -80,23 +97,23 @@ export default function GetInvolvedPage() {
               <li>
                 <strong className="text-[#1a2a4a]">Common ground is real.</strong>{" "}
                 More than two-thirds of both Republicans and Democrats support 88
-                federal policies. And we misjudge each other: each side badly
-                underestimates how much the other shares its concerns.
+                federal policies.<Fn n={1} /> And we misjudge each other: each side badly
+                underestimates how much the other shares its concerns.<Fn n={2} />
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Government falls short.</strong>{" "}
                 Where what most of us want runs into what organized and moneyed
                 interests want, the average citizen&rsquo;s independent influence on
-                federal policy is near zero. Many popular measures never even come to
-                a vote. And it delivers less than peer democracies do: we pay about
-                twice as much per person for health care, and live 3.7 fewer years.{" "}
+                federal policy is near zero.<Fn n={3} /> Many popular measures never even
+                come to a vote. And it delivers less than peer democracies do: we pay about
+                twice as much per person for health care, and live 3.7 fewer years.<Fn n={4} />{" "}
                 <a href="/platform/gallery/" className="text-[#0f766e] underline hover:no-underline">
                   How&rsquo;s our government doing? &rarr;
                 </a>
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Every center of power has its own agenda.</strong>{" "}
-                There are about 24 lobbyists for every member of Congress. Not one of
+                There are about 24 lobbyists for every member of Congress.<Fn n={5} /> Not one of
                 them works for the common will. The public is the one interest that
                 isn&rsquo;t organized, until we organize it.
               </li>
@@ -194,12 +211,29 @@ export default function GetInvolvedPage() {
             This Declaration complements, and never replaces, advocacy for causes that
             don&rsquo;t yet have such agreement.
           </p>
-          <p className="text-xs text-[#5A6472] leading-relaxed mt-4">
-            1 Program for Public Consultation, University of Maryland, The National
-            Common Ground, 2026. 2 More in Common, The Perception Gap, 2019. 3 Gilens
-            &amp; Page, Perspectives on Politics, 2014. 4 Peterson-KFF Health System
-            Tracker, 2024. 5 OpenSecrets, Lobbying Disclosure Act filings, 2025.
-          </p>
+          <ol className="text-xs text-[#5A6472] leading-relaxed mt-4 list-decimal pl-5 space-y-1">
+            <li id="note-1" className="scroll-mt-24">
+              Program for Public Consultation, University of Maryland, The National Common
+              Ground, 2026.{" "}
+              <a href="#ref-1" className="text-[#0f766e] no-underline hover:underline" aria-label="Back to reference 1">&#8617;</a>
+            </li>
+            <li id="note-2" className="scroll-mt-24">
+              More in Common, The Perception Gap, 2019.{" "}
+              <a href="#ref-2" className="text-[#0f766e] no-underline hover:underline" aria-label="Back to reference 2">&#8617;</a>
+            </li>
+            <li id="note-3" className="scroll-mt-24">
+              Gilens &amp; Page, Perspectives on Politics, 2014.{" "}
+              <a href="#ref-3" className="text-[#0f766e] no-underline hover:underline" aria-label="Back to reference 3">&#8617;</a>
+            </li>
+            <li id="note-4" className="scroll-mt-24">
+              Peterson-KFF Health System Tracker, 2024.{" "}
+              <a href="#ref-4" className="text-[#0f766e] no-underline hover:underline" aria-label="Back to reference 4">&#8617;</a>
+            </li>
+            <li id="note-5" className="scroll-mt-24">
+              OpenSecrets, Lobbying Disclosure Act filings, 2025.{" "}
+              <a href="#ref-5" className="text-[#0f766e] no-underline hover:underline" aria-label="Back to reference 5">&#8617;</a>
+            </li>
+          </ol>
         </div>
       </main>
       <Footer />

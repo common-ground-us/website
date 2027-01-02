@@ -148,11 +148,11 @@ export default function GovernanceFullPage() {
             <ul>
               <li>
                 <strong className="text-[#1a2a4a]">Supermajority support:</strong>{" "}
-                at least two-thirds (67%) overall
+                more than two-thirds overall
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Bipartisan support:</strong>{" "}
-                at least two-thirds (67%) among both Republican and Democratic
+                more than two-thirds among both Republican and Democratic
                 respondents
               </li>
               <li>
@@ -285,7 +285,7 @@ export default function GovernanceFullPage() {
               <strong className="text-[#1a2a4a]">
                 A note on the inaugural Platform.
               </strong>{" "}
-              The Common Ground Platform, published in August 2026, is selected by
+              The Common Ground Platform, first published in August 2026 (Edition 1, the first formally archived edition, published January 4, 2027), is selected by
               the founder, working with informal advisors rather than a formal
               Advisory Panel. The Executive Team — currently the founder — holds
               final decision-making authority on Platform selection for both the

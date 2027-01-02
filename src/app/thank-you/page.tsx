@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import ThankYouAnalytics from "./ThankYouAnalytics";
 import SignerCount from "./SignerCount";
 import "./thank-you.css";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "I just signed the Common Ground Declaration",
-    description: "Americans agree on more than we think. Join me in making that visible.",
+    description: "Americans agree on more than we think. Stand with me in making that visible.",
     images: [{ url: "/og/og-confirmation.png", width: 1200, height: 627 }],
   },
   twitter: { card: "summary_large_image", images: ["/og/og-confirmation.png"] },
@@ -75,9 +76,8 @@ export default function ThankYouPage() {
           />
           <h1 className="h1">You&rsquo;ve been counted.</h1>
           <p className="sub">
-            Your name has been added to the list of people willing to publicly
-            stand up for the core principle that{" "}
-            <em>Government Should Be Accountable to the Will of the People</em>.
+            Your name has been added to those standing up for a government{" "}
+            <em>aligned with the will of the people</em>.
           </p>
           <div className="note">
             <p>
@@ -200,18 +200,8 @@ export default function ThankYouPage() {
         )}
       </main>
 
-      <footer className="foot">
-        <p className="foot-line">
-          <strong>Making Government Accountable to the Will of the People</strong>
-          <br />
-          <span className="foot-dim">Self-funded</span>{" "}
-          <span className="foot-soft">— no donations, no advertising, no party affiliation.</span>
-        </p>
-        <p className="foot-line foot-copy">
-          <span className="foot-dim">&copy;</span> 2026 <strong>Common Ground</strong>
-        </p>
-      </footer>
       </div>
+      <Footer />
     </>
   );
 }

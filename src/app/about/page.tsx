@@ -9,6 +9,21 @@ export const metadata = {
   description:
     "Common-Ground.US is a nonpartisan, self-funded civic project. It shows the federal policies most Republicans and Democrats agree on, and helps citizens stand on them together.",
   alternates: { canonical: "/about/" },
+  openGraph: {
+    type: "website",
+    title: "What is Common-Ground.US?",
+    description:
+      "A nonpartisan, self-funded civic project showing the federal policies most Republicans and Democrats agree on — and helping citizens stand on them together.",
+    url: "/about/",
+    images: [{ url: "/og-image.png", width: 1200, height: 627 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What is Common-Ground.US?",
+    description:
+      "A nonpartisan, self-funded civic project showing what most Republicans and Democrats agree on.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function AboutPage() {
@@ -54,8 +69,9 @@ export default function AboutPage() {
               Mission
             </h2>
             <p>
-              Common Ground&apos;s mission is to make Government Accountable to the
-              Will of the People.
+              Common Ground&apos;s goal is a government aligned with the will of the
+              people. Our mission is to make that will concrete &mdash; the Platform
+              &mdash; and to help citizens organize around it.
             </p>
 
             {/* Section 3 — Our goals */}
@@ -145,7 +161,7 @@ export default function AboutPage() {
             <p>Our tools deliver this information to citizens:</p>
             <ul>
               <li>
-                <strong className="text-[#1a2a4a]">The Look-Up Tool</strong> lets
+                <strong className="text-[#1a2a4a]">Policy Search</strong> lets
                 anyone find research results on any of the policies studied.
               </li>
               <li>
@@ -156,10 +172,9 @@ export default function AboutPage() {
                 to reflect.
               </li>
               <li>
-                <strong className="text-[#1a2a4a]">The Declaration List</strong> is a
-                public statement that government should respond to the Will of the
-                People — and a growing, visible count of the citizens who stand
-                behind it.
+                <strong className="text-[#1a2a4a]">The Declaration</strong> is a
+                public statement that government should respond to the will of the
+                people, signed by citizens who stand behind it.
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Congress&apos;s Report Card</strong>{" "}
@@ -196,8 +211,8 @@ export default function AboutPage() {
             </p>
             <p>
               We do not author the underlying research. We do not lobby for
-              specific policies. We do not endorse candidates. We do not accept
-              donations. We do not run advertising. We do not affiliate with any
+              specific policies. We do not endorse candidates. We accept no
+              donations. We don&apos;t show ads on this site. We do not affiliate with any
               party.
             </p>
             <p>
@@ -244,8 +259,7 @@ export default function AboutPage() {
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Independent.</strong> Our work
-                cannot be purchased. We are self-funded. We do not accept
-                donations from political parties or concentrated sources.
+                cannot be purchased. We are self-funded. We accept no donations.
               </li>
               <li>
                 <strong className="text-[#1a2a4a]">Accountable.</strong> We report

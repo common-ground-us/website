@@ -53,7 +53,7 @@ export default function ResearchPage() {
                 <strong className="text-[#1a2a4a]">
                   The 2024{" "}
                   <a
-                    href="https://vop.org/commonground-/"
+                    href="https://vop.org/commonground/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#0f766e] underline hover:no-underline"
@@ -83,7 +83,7 @@ export default function ResearchPage() {
                 <strong className="text-[#1a2a4a]">88 policies</strong> on which
                 more than two-thirds of both Republicans and Democrats agree —
                 82 of which are publicly available on PPC&apos;s site and can be
-                seen in Common Ground&apos;s own look-up tool.
+                seen in Common Ground&apos;s own Policy Search.
               </li>
             </ul>
 
@@ -126,7 +126,7 @@ export default function ResearchPage() {
               </li>
             </ul>
             <p>
-              Source attributions appear in the look-up tool results and in
+              Source attributions appear in the Policy Search results and in
               Platform documentation.
             </p>
 
@@ -155,7 +155,8 @@ export default function ResearchPage() {
               </li>
             </ul>
             <p>
-              We do not commission our own surveys. We do not employ proprietary
+              We do not commission our own surveys. Where we do our own analysis of
+              public data, we say so and show the sources. We do not employ proprietary
               methodology. The research integrity stays with the researchers.
               Common Ground is the structured citizen-facing application that
               connects rigorous research to citizen use.

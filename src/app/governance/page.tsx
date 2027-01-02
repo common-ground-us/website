@@ -121,7 +121,7 @@ export default function GovernancePage() {
                 <strong className="text-[#1a2a4a]">
                   Supermajority public support
                 </strong>{" "}
-                — at least two-thirds (67%) of Americans support the policy, well
+                — more than two-thirds of Americans support the policy, well
                 beyond a slim majority.
               </li>
               <li>
@@ -221,7 +221,7 @@ export default function GovernancePage() {
               <strong className="text-[#1a2a4a]">
                 A note on the inaugural Platform.
               </strong>{" "}
-              The Common Ground Platform, published in August 2026, is selected by
+              The Common Ground Platform, first published in August 2026 (Edition 1, the first formally archived edition, published January 4, 2027), is selected by
               the founder, working with informal advisors rather than a formal
               Advisory Panel. The Executive Team — currently the founder — holds
               final decision-making authority on Platform selection for both the

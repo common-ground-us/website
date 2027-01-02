@@ -5,25 +5,25 @@ import Link from "next/link";
 export const metadata = {
   title: "Our Product Roadmap",
   description:
-    "What's launching when. Common Ground's product roadmap — Look-Up Tool through the Legislator Scorecard.",
+    "What's launching when. Common Ground's product roadmap — Policy Search through the Legislator Scorecard.",
   alternates: { canonical: "/roadmap/" },
 };
 
 const milestones = [
   {
-    title: "Website & Look-Up Tool",
+    title: "Website & Policy Search",
     status: "Launched July 4, 2026",
     body: "Best-in-class research on what Americans want from their government — browse by policy area, search by topic. Use it to evaluate candidates and to ground conversations with family, friends, and neighbors. Facts at your fingertips.",
   },
   {
     title: "The Common Ground Platform",
-    status: "Published August 2026",
-    body: "9 Planks covering federal policies that meet three criteria: supermajority public support, cross-partisan agreement, and respect for individual constitutional rights as protected by the Bill of Rights. The democratic floor — the baseline that a representative democracy should reasonably be expected to reflect.",
+    status: "Edition 1 · January 4, 2027",
+    body: "9 Planks covering federal policies that meet three criteria: supermajority public support, cross-partisan agreement, and respect for individual constitutional rights as protected by the Bill of Rights. The democratic floor — the baseline that a representative democracy should reasonably be expected to reflect. The Platform was first published in August 2026. Edition 1, the first formally archived edition, was published January 4, 2027.",
   },
   {
     title: "The Declaration List",
-    status: "Q1 2027",
-    body: "A public statement that government should respond to the Will of the People — and a growing, visible count of the citizens who stand behind it. The Declaration connects like-minded citizens across party lines so we can act in concert.",
+    status: "When enough have signed",
+    body: "A public statement that government should respond to the will of the people, by the citizens who stand behind it. The Declaration connects like-minded citizens across party lines so we can act in concert. The Declaration List: published once enough Americans have signed to make it meaningful.",
   },
   {
     title: "Congress's Report Card",
@@ -76,8 +76,8 @@ export default function RoadmapPage() {
           {/* Closing band */}
           <div className="mt-12 pt-8 border-t border-[#e2e8f0] space-y-4">
             <p className="text-[#4a5568]">
-              All Common-Ground.US tools are freely available. No cost. No
-              advertising. No party affiliation.
+              All Common-Ground.US tools are freely available. No cost. No ads on
+              this site. No party affiliation.
             </p>
             <p className="text-[#4a5568]">
               Want to be notified when the next milestone ships?

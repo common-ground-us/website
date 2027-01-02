@@ -65,7 +65,7 @@ const SLIDES: Slide[] = [
     headline: "Change is possible.",
     line: "78% of Republicans and 75% of Democrats want to ban stock trading by members of Congress. The House passed a ban, 296\u2013126; the Senate never voted, and both chambers\u2019 new majorities call it a first-month priority.",
     img: "/images/slides/slide6-stock.png",
-    alt: "A vertical timeline with five steps: December 2025, a rank-and-file petition to force a vote; July 2026, the House passes a first version 232\u2013198 and the Senate declines to take it up; December 9, 2026, the House passes the ban 296\u2013126, checked; December 10 and 16, the Senate blocks fast passage; January 2027, the next Congress. Caption: 76% support the ban, 78% of Republicans and 75% of Democrats.",
+    alt: "A vertical timeline with five steps: December 2025, a rank-and-file petition to force a vote; July 2026, the House passes a first version 232\u2013198 and a Senate cloture vote fails 53\u201347 on September 30; December 9, 2026, the House passes the ban 296\u2013126, checked; December 10 and 16, the Senate blocks fast passage; January 2027, the next Congress. Caption: 76% support the ban, 78% of Republicans and 75% of Democrats.",
     href: "/platform/#plank-government-performance",
   },
 ];
@@ -133,7 +133,7 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
       onMouseLeave={() => setHoverPaused(false)}
     >
       {/* White slide card on the navy hero */}
-      <div className="bg-white text-[#1a2a4a] rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] px-5 py-3.5 sm:px-6 sm:py-5 max-w-[860px]">
+      <div className="bg-white text-[#1a2a4a] rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] px-5 py-3.5 sm:px-6 sm:py-5 max-w-[860px] mx-auto">
         <div className="min-w-0" aria-live="polite">
           {SLIDES.map((slide, i) => (
             <div
@@ -201,7 +201,7 @@ export default function HeroCarousel({ set = "A" }: { set?: "A" | "B" | "C" }) {
       </div>
 
       {/* Controls — below the card, on the navy: prev · dots · next · pause/play */}
-      <div className="flex items-center gap-2 mt-3 max-w-[860px]">
+      <div className="flex items-center gap-2 mt-3 max-w-[860px] mx-auto">
         <button
           type="button"
           onClick={() => manualGo(index - 1)}
